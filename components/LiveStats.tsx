@@ -109,6 +109,23 @@ export default function LiveStats() {
   const [now, setNow] = useState<number | null>(null);
   const track = useRef<HTMLDivElement>(null);
   const target = useRef(1); // 1 = full speed, 0 = stopped (hover)
+  const box = useRef<HTMLDivElement>(null);
+  // the digits spin the first time the bar is in the visible part of the screen
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setSeen(true);
+        io.disconnect();
+      },
+      { threshold: 0.6 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // the ticker, driven frame by frame: it slides left by half its width (one
   // run) every LOOP seconds and wraps; on hover its speed eases to 0, and back
@@ -159,8 +176,8 @@ export default function LiveStats() {
         <li key={i} className="group flex shrink-0 items-center gap-2 border-r border-black/10! px-3">
           {s.label}:
           <span className="rounded-[6px] bg-[var(--ui-chip)] px-[6px] py-[5px] text-[12px] normal-case tracking-normal text-[var(--ui-fg)] tabular-nums transition-colors duration-300 group-hover:bg-[var(--ui-chip-hover)]">
-            {/* digits roll up on arrival and whenever the figure moves */}
-            {now ? <RollingNumber value={s.value} /> : s.value}
+            {/* digits spin in once the bar is on screen, then roll whenever the figure moves */}
+            {now ? <RollingNumber value={s.value} start={seen} /> : s.value}
           </span>
         </li>
       ))}
@@ -170,6 +187,7 @@ export default function LiveStats() {
   // the title centred above, the figures running past below, fading out at both ends
   return (
     <div
+      ref={box}
       className="flex flex-col items-center gap-3 font-mono text-[11px] uppercase leading-none tracking-[0.04em] text-[#999]"
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse") target.current = 0;
