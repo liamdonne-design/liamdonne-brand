@@ -1235,17 +1235,10 @@ body {
 }
 
 /* Animations declared in @theme so Tailwind keeps the keyframes.
-   ticker (LiveStats, slow on purpose): the track holds the run twice and slides by half, so
-   it loops seamlessly. word-in (LitText "appear"): each word fades in from 0,
+   word-in (LitText "appear"): each word fades in from 0,
    staggered by inline delays. */
 @theme {
   --animate-word-in: word-in 0.4s ease-out both;
-  --animate-ticker: ticker 55s linear infinite;
-  @keyframes ticker {
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes word-in {
     from {
       opacity: 0;
