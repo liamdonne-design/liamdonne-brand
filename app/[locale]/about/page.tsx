@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { experience, stripSkills } from "@/content/about";
+import { experience, logoWall } from "@/content/about";
 import { t } from "@/content/projects";
 import type { Locale } from "@/i18n/routing";
 import LitText, { type LitRun } from "@/components/LitText";
-import LoopStrips from "@/components/LoopStrips";
+import LogoWall from "@/components/LogoWall";
+import LiveStats from "@/components/LiveStats";
 import OffScreenScroller from "@/components/OffScreenScroller";
 
 export const metadata: Metadata = { title: "Info", alternates: { canonical: "/about" } };
@@ -27,6 +28,9 @@ const INTRO: LitRun[][] = [
   ],
   [{ text: "I’m currently based in Bordeaux, France." }],
 ];
+
+// the "Clients I’ve worked with" logo wall, hidden for now
+const SHOW_CLIENTS = false;
 
 // My job as a designer, set as a quote (the AI paragraph left out, Liam's call)
 const JOB_QUOTE =
@@ -81,14 +85,28 @@ export default async function AboutPage({
         paragraphClassName="[&+&]:mt-[1.3em]"
       />
 
-      {/* what I do and my tools, on two crossed strips that loop */}
-      <div className="mt-28 md:mt-40">
-        <LoopStrips skills={stripSkills} />
+      {/* live figures, ticking every second (after ramp.com's "Agents at work today") */}
+      <div className="ui-haze-box mt-24 w-full">
+        <LiveStats />
       </div>
+
+      {/* the companies I worked at and the clients I worked for: one logo at a
+          time fades to another (Framer "Logo Wall"). Hidden for now (Liam's
+          call): set SHOW_CLIENTS to true to bring it back. */}
+      {SHOW_CLIENTS && (
+      <section className="mt-24 w-[min(440px,calc(100vw-40px))]">
+          <h2 className="ui-haze mx-auto w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
+            Clients I’ve worked with
+          </h2>
+          <div className="ui-haze-box mt-6">
+            <LogoWall logos={logoWall} columns={4} rows={1} />
+          </div>
+        </section>
+      )}
 
       {/* Experience: the headline and span on the left, one row per role on the
           right (company, role, years), as in the reference Liam sent */}
-      <section className="mt-28 w-[min(1100px,calc(100vw-40px))] md:mt-40">
+      <section className="mt-24 w-[min(1100px,calc(100vw-40px))]">
         <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">Experience</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,660px)] md:gap-12">
           <p className="ui-haze-box h-fit w-fit text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[30px]">
@@ -148,7 +166,7 @@ export default async function AboutPage({
       </section>
 
       {/* My job as a designer: one centred quote */}
-      <section className="mt-28 flex w-[min(860px,calc(100vw-40px))] flex-col items-center text-center md:mt-40">
+      <section className="mt-32 flex w-[min(860px,calc(100vw-40px))] flex-col items-center text-center md:mt-44">
         <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
           My job as a designer.
         </h2>
@@ -167,7 +185,7 @@ export default async function AboutPage({
 
       {/* the title stays pinned above the pictures while they scroll;
           placeholders until the real GIFs / photos land */}
-      <div className="mt-28 flex w-full justify-center md:mt-40">
+      <div className="mt-32 flex w-full justify-center md:mt-44">
         <OffScreenScroller
           items={OFF_SCREEN}
           title={

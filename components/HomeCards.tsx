@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
-import LoopVideo from "./LoopVideo";
 import WorkPreview from "./WorkPreview";
 
 const MotionLink = motion.create(Link);
@@ -96,7 +95,9 @@ export default function HomeCards() {
         <Image src="/home/work.jpg" alt="" fill sizes="132px" className="scale-[1.06] object-cover object-top" priority />
       </Card>
       <Card href="/playground" label="Playground" tilt={-4.83} caption="Check out my fun experiments" labelFirst>
-        <LoopVideo src="/home/playground.mp4" aria-hidden className="absolute inset-0 size-full object-cover" />
+        {/* a GIF, not a video: iPhones (Low Power Mode, preloader) can refuse to autoplay video */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/playground.gif" alt="" className="absolute inset-0 size-full object-cover" />
       </Card>
       <Card href="/about" label="Info" tilt={4.22} caption="Who am I? Click to know">
         {/* animated GIF: plain img keeps the animation */}

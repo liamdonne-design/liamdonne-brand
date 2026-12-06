@@ -38,19 +38,6 @@ export const experience: Experience[] = [
   { company: "UBB Rugby", role: L("Design assistant", "Assistant design"), start: "09/18", end: L("06/19"), logo: { src: "/clients/ubb-badge.jpg", bg: "#6A1A33", cover: true } },
 ];
 
-/** Info page loop strips. Every skill is shown in a case study on the site. */
-export const stripSkills = [
-  "Brand identity",
-  "Visual systems",
-  "Motion design",
-  "Brand guidelines",
-  "Product brand architecture",
-  "Event design",
-  "Websites",
-  "Social media",
-  "AI brand tooling",
-];
-
 export const tools = [
   "Figma",
   "Adobe CC (Ps / Ai / Pr / Ae)",
@@ -87,6 +74,23 @@ export const clients: { name: string; logo: string; invert?: boolean }[] = [
   { name: "Sup de Pub", logo: "/clients/supdepub.svg" },
   { name: "Wellputt", logo: "/clients/wellputt.png", invert: true },
   { name: "Billabong", logo: "/clients/billabong.svg" },
+];
+
+/** Info logo wall: the companies I worked at, then the clients I worked for,
+ *  all in ink. `height` evens out the optical size: 19 × (4 / visible ratio)^0.6
+ *  × the file's own vertical padding (a 4:1 logo is 19px tall; wide ones a
+ *  little smaller than equal area). Healthcie, wide and heavy, is set by eye. */
+export const logoWall: { name: string; logo: string; height: number }[] = [
+  { name: "Synapse Medicine", logo: "/clients/synapse.svg", height: 18 },
+  { name: "TEDxBordeaux", logo: "/clients/tedx-white.png", height: 25 },
+  { name: "Wellputt", logo: "/clients/wellputt.png", height: 19 },
+  { name: "Mahelene", logo: "/clients/mahelene.svg", height: 14 },
+  { name: "Healthcie", logo: "/clients/healthcie.svg", height: 15 },
+  { name: "Vocca", logo: "/clients/vocca.svg", height: 19 },
+  { name: "Hôpital Suburbain du Bouscat", logo: "/clients/hopital-bouscat.png", height: 36 },
+  { name: "E.Leclerc", logo: "/clients/leclerc.svg", height: 21 },
+  { name: "Sup de Pub", logo: "/clients/supdepub.svg", height: 17 },
+  { name: "Billabong", logo: "/clients/billabong.svg", height: 26 },
 ];
 
 export const socials = [
