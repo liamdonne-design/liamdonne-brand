@@ -1233,3 +1233,25 @@ body {
     font-size: 20px;
   }
 }
+
+/* Animations declared in @theme so Tailwind keeps the keyframes.
+   loop-strip (LoopStrips): the track holds the run twice, so sliding by half
+   loops seamlessly. word-in (LitText "appear"): each word fades in from 0,
+   staggered by inline delays. */
+@theme {
+  --animate-loop-strip: loop-strip 45s linear infinite;
+  --animate-word-in: word-in 0.4s ease-out both;
+  @keyframes loop-strip {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}

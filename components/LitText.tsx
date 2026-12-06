@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /** A run of text; `strong` runs keep their own colour and don't light up. */
 export type LitRun = { text: string; strong?: boolean };
@@ -24,6 +24,7 @@ export default function LitText({
   paragraphClassName,
   style,
   trail,
+  appear = false,
 }: {
   paragraphs: LitRun[][];
   base: RGB;
@@ -38,6 +39,9 @@ export default function LitText({
   style?: CSSProperties;
   /** inline content right after the last character (decoration, aria-hidden) */
   trail?: ReactNode;
+  /** the words fade in from 0 to full, one after the other, within 1 s: on
+   *  load (true), or the first time the text scrolls into view ("view") */
+  appear?: boolean | "view";
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -81,13 +85,34 @@ export default function LitText({
     };
   }, [base, lit, radius]);
 
+  // words, in reading order, for the appear stagger
+  const words = paragraphs.flat().reduce((n, r) => n + (r.strong ? 0 : (r.text.match(/\S+/g) ?? []).length), 0);
+  let word = 0;
+
+  // "view": hold the fade until the text is on screen
+  const [waiting, setWaiting] = useState(appear === "view");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || appear !== "view") return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setWaiting(false);
+        io.disconnect();
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [appear]);
+
   const label = paragraphs.map((p) => p.map((r) => r.text).join("")).join(" ");
 
   return (
     <Tag
       ref={ref as never}
       aria-label={label}
-      className={className}
+      className={`${className ?? ""} ${waiting ? "[&_.animate-word-in]:[animation-play-state:paused]" : ""}`}
       style={{ color: `rgb(${base.join(" ")})`, ...style }}
     >
       {paragraphs.map((runs, i) => (
@@ -98,11 +123,21 @@ export default function LitText({
                 {run.text}
               </span>
             ) : (
-              Array.from(run.text).map((ch, k) => (
-                <span key={`${j}-${k}`} data-ch className="transition-colors duration-[600ms] ease-out">
-                  {ch}
-                </span>
-              ))
+              (run.text.match(/\S+|\s+/g) ?? []).map((part, k) => {
+                const chars = Array.from(part).map((ch, c) => (
+                  <span key={c} data-ch className="transition-colors duration-[600ms] ease-out">
+                    {ch}
+                  </span>
+                ));
+                if (!appear || /^\s/.test(part)) return <Fragment key={`${j}-${k}`}>{chars}</Fragment>;
+                // the last word starts at 0.6 s and, 0.4 s later, the whole text is in
+                const delay = (word++ / Math.max(1, words - 1)) * 0.6;
+                return (
+                  <span key={`${j}-${k}`} className="animate-word-in" style={{ animationDelay: `${delay.toFixed(3)}s` }}>
+                    {chars}
+                  </span>
+                );
+              })
             )
           )}
           {i === paragraphs.length - 1 && trail}

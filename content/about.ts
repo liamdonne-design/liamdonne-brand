@@ -32,10 +32,23 @@ export type Experience = {
 
 export const experience: Experience[] = [
   { company: "Synapse Medicine", role: L("Brand Designer", "Designer de marque"), start: "03/24", end: null, logo: { src: "/clients/synapse-icon.png", bg: "linear-gradient(135deg, #00A0FF 0%, #0031FF 100%)", whiten: true, size: "50%" } },
-  { company: "TEDxBordeaux", role: L("Brand Designer", "Designer de marque"), start: "11/22", end: L("03/24"), logo: { src: "/clients/tedx-white.png", bg: "#000000", size: "80%" } },
+  { company: "TEDxBordeaux", role: L("Brand Designer (Volunteer)", "Designer de marque (bénévole)"), start: "11/22", end: L("03/24"), logo: { src: "/clients/tedx-white.png", bg: "#000000", size: "80%" } },
   { company: "Cuidam", role: L("Founding Designer", "Designer fondateur"), start: "01/21", end: L("03/24"), logo: { src: "/clients/cuidam.png", bg: "#8071D2", cover: true } },
   { company: "Wellputt", role: L("Art Director", "Directeur artistique"), start: "09/19", end: L("03/21"), logo: { src: "/clients/wellputt.svg", bg: "#111111", cover: true } },
-  { company: "UBB Rugby", role: L("Design Intern", "Stagiaire design"), start: "09/18", end: L("06/19"), logo: { src: "/clients/ubb-white.svg", bg: "#6D2139", size: "84%" } },
+  { company: "UBB Rugby", role: L("Design assistant", "Assistant design"), start: "09/18", end: L("06/19"), logo: { src: "/clients/ubb-badge.jpg", bg: "#6A1A33", cover: true } },
+];
+
+/** Info page loop strips. Every skill is shown in a case study on the site. */
+export const stripSkills = [
+  "Brand identity",
+  "Visual systems",
+  "Motion design",
+  "Brand guidelines",
+  "Product brand architecture",
+  "Event design",
+  "Websites",
+  "Social media",
+  "AI brand tooling",
 ];
 
 export const tools = [

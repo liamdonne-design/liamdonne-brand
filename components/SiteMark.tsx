@@ -100,7 +100,7 @@ function Signature({ take }: { take: number }) {
 }
 
 /**
- * Signature + "Bordeaux,FR [EST] ‘97", centred at the top of the new pages;
+ * Signature + "[EST] ‘97", centred at the top of the new pages;
  * the footer passes its own `line` (©2026) in the same mono style.
  * Hovering the signature rubs it out and writes it again (see Signature);
  * bumping `take` remounts the paths so it replays on every hover.
@@ -121,9 +121,8 @@ export default function SiteMark({ line }: { line?: ReactNode }) {
       <p className="flex items-center gap-[6px] font-mono text-[12px] leading-[1.3]">
         {line ?? (
           <>
-            Bordeaux,FR
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/home/est.svg" alt="Est." width={23} height={13} className="ml-[2px]" style={{ filter: "invert(var(--ui-invert))" }} />
+            <img src="/home/est.svg" alt="Est." width={23} height={13} style={{ filter: "invert(var(--ui-invert))" }} />
             <span className="-ml-[5px]">‘97</span>
           </>
         )}

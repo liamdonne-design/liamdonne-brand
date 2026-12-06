@@ -1,47 +1,36 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { setRequestLocale } from "next-intl/server";
-import { experience } from "@/content/about";
+import { experience, stripSkills } from "@/content/about";
 import { t } from "@/content/projects";
 import type { Locale } from "@/i18n/routing";
 import LitText, { type LitRun } from "@/components/LitText";
-import ToolsDeck from "@/components/ToolsDeck";
+import LoopStrips from "@/components/LoopStrips";
 import OffScreenScroller from "@/components/OffScreenScroller";
-import AnimatedNumber from "@/components/AnimatedNumber";
 
 export const metadata: Metadata = { title: "Info", alternates: { canonical: "/about" } };
 
-// Intro (Figma "Info"): all grey, letters darken near the cursor (as the
-// Playground intro lights up).
+// Intro: all ink, letters fade to grey near the cursor (the Playground intro's
+// light-up, inverted).
 const GREY: [number, number, number] = [153, 153, 153];
-const INK: [number, number, number] = [0, 0, 0];
+const INK: [number, number, number] = [31, 31, 31];
+// one paragraph per sentence: the spacing between paragraphs separates them
 const INTRO: LitRun[][] = [
   [
     {
       text: "I’m a Franco-British brand designer working at the intersection of strategy, visual design, and storytelling, with a strong focus on health and tech products.",
-      strong: true,
     },
   ],
-  // own paragraph: the spacing between paragraphs separates the two sentences
   [
     {
       text: "My work blends strong conceptual thinking with hands-on execution, from defining brand systems to shipping campaigns, motion assets, and digital content at scale.",
     },
   ],
+  [{ text: "I’m currently based in Bordeaux, France." }],
 ];
 
-// Figures Liam has confirmed — nothing invented.
-const NUMBERS = [
-  { value: 6, label: "years experience in design" },
-  { value: 30, label: "clients worked with" },
-  { value: 250, label: "design tickets shipped in 2026" }, // Notion kanban, "Done" column
-];
-
-// What I do, then how AI fits into it: a teammate, not a replacement.
-const CAPABILITIES = [
-  "Now that anyone can make an image in seconds, the designer’s job is less about making and more about deciding: what’s worth saying, what fits the brand, what earns trust and what quietly breaks it. That judgment is the part of the work I protect.",
-  "AI is my everyday sparring partner. I start from my own idea, then I might use Midjourney to explore wider and Claude to challenge my thinking, prototype a tool or turn a brand into a system the whole team can use. It handles the repetitive. I keep the concept.",
-];
+// My job as a designer, set as a quote (the AI paragraph left out, Liam's call)
+const JOB_QUOTE =
+  "Now that anyone can make an image in seconds, the designer’s job is less about making and more about deciding: what’s worth saying, what fits the brand, what earns trust and what quietly breaks it. That judgment is the part of the work I protect.";
 
 // Off-screen gallery: surf, Truffe, a sketchbook painting, shaping a board.
 const OFF_SCREEN = [
@@ -54,7 +43,7 @@ const OFF_SCREEN = [
   {
     src: "/info/truffe.jpg",
     alt: "Truffe, in a sketchbook and in real life",
-    video: "/info/truffe.mp4", // the whole clip, cut at 0:16, muted
+    video: "/info/truffe.mp4", // the clip cut at 0:13 (last 3 s off, Liam), muted
     pair: "/info/truffe.jpg",
   },
   { src: "/info/sketchbook-1.jpg", alt: "Sketchbook: a painted portrait of Riles" },
@@ -65,16 +54,6 @@ const OFF_SCREEN = [
     youtube: "8LqLCdeKbew",
   },
 ];
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-24 w-full">
-      <h2 className="ui-haze mx-auto mb-8 w-fit text-center font-mono text-[12px] leading-[1.3] text-[#999]">{title}</h2>
-      {/* page-coloured panel: the dot field stays dark behind the text */}
-      <div className="ui-haze-box">{children}</div>
-    </section>
-  );
-}
 
 /** Info (Figma "Info"): portrait + intro, numbers, experience, my job + tools, off-screen. */
 export default async function AboutPage({
@@ -95,94 +74,100 @@ export default async function AboutPage({
 
       <LitText
         paragraphs={INTRO}
-        base={GREY}
-        lit={INK}
-        strongColor="#1f1f1f"
-        className="ui-haze-box mt-8 text-center text-[19px] font-medium leading-[1.3] tracking-[-0.03em] sm:text-[24px]"
+        base={INK}
+        lit={GREY}
+        appear
+        className="ui-haze-box mt-8 text-center text-[26px] font-medium leading-[1.2] tracking-[-0.03em] md:text-[30px]"
         paragraphClassName="[&+&]:mt-[1.3em]"
       />
 
-      <Section title="By the numbers">
-        <div className="flex flex-col items-center gap-y-10 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-16">
-          {NUMBERS.map((n) => (
-            <div key={n.label} className="text-center">
-              <p className="font-mono text-[80px] leading-none tracking-[-0.04em] sm:text-[96px]">
-                <AnimatedNumber end={n.value} suffix="+" />
-              </p>
-              <p className="mx-auto mt-3 max-w-[18ch] font-mono text-[12px] leading-[1.3] text-[#999]">{n.label}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      {/* what I do and my tools, on two crossed strips that loop */}
+      <div className="mt-28 md:mt-40">
+        <LoopStrips skills={stripSkills} />
+      </div>
 
-      <Section title="Experience">
-        <ul className="border-t border-black/10!">
-          {experience.map((e) => (
-            <li key={e.company} className="flex items-center gap-4 border-b border-black/10! py-4">
-              {/* logo in a rounded square, as tall as the name + role */}
-              <span
-                className="flex size-[44px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#f2f2f2]"
-                style={e.logo ? { background: e.logo.bg } : undefined}
+      {/* Experience: the headline and span on the left, one row per role on the
+          right (company, role, years), as in the reference Liam sent */}
+      <section className="mt-28 w-[min(1100px,calc(100vw-40px))] md:mt-40">
+        <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">Experience</h2>
+        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,660px)] md:gap-12">
+          <p className="ui-haze-box h-fit w-fit text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[30px]">
+            <span className="font-mono tracking-[-0.06em]">6+</span> years of experience
+            <span className="mt-1 block font-mono text-[22px] tracking-[-0.04em] text-[#999] md:text-[26px]">2020—2026</span>
+          </p>
+          <ul className="ui-haze-box border-t border-black/10!">
+            {experience.map((e) => (
+              <li
+                key={e.company}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 border-b border-black/10! py-4 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.3fr)_120px] sm:gap-x-6"
               >
-                {e.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={e.logo.src}
-                    alt=""
-                    className={e.logo.cover ? "size-full object-cover" : "object-contain"}
-                    style={
-                      e.logo.cover
-                        ? undefined
-                        : {
-                            width: e.logo.size ?? "60%",
-                            height: e.logo.size ?? "60%",
-                            filter: e.logo.whiten ? "brightness(0) invert(1)" : undefined,
-                          }
-                    }
-                  />
-                ) : (
-                  <span className="font-mono text-[11px] text-[#999]">{e.company.slice(0, 2).toUpperCase()}</span>
-                )}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[17px] font-medium leading-[1.25] tracking-[-0.02em]">{e.company}</span>
-                <span className="text-[15px] leading-[1.25] text-[#999]">{t(e.role, locale)}</span>
-              </span>
-              <span className="shrink-0 text-right font-mono text-[12px] text-[#999]">
-                {e.start} —{" "}
-                {e.end ? (
-                  t(e.end, locale)
-                ) : (
-                  // grey chip, like the "Synapse Medicine" tag on the home page
-                  <span className="inline-block rounded-[6px] bg-[var(--ui-chip)] px-[5px] py-[1px] text-[var(--ui-fg)]">
-                    Present
-                  </span>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+                {/* logo in a rounded square, as before */}
+                <span
+                  className="row-span-2 flex size-[44px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#f2f2f2] sm:row-span-1"
+                  style={e.logo ? { background: e.logo.bg } : undefined}
+                >
+                  {e.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={e.logo.src}
+                      alt=""
+                      className={e.logo.cover ? "size-full object-cover" : "object-contain"}
+                      style={
+                        e.logo.cover
+                          ? undefined
+                          : {
+                              width: e.logo.size ?? "60%",
+                              height: e.logo.size ?? "60%",
+                              filter: e.logo.whiten ? "brightness(0) invert(1)" : undefined,
+                            }
+                      }
+                    />
+                  ) : (
+                    <span className="font-mono text-[11px] text-[#999]">{e.company.slice(0, 2).toUpperCase()}</span>
+                  )}
+                </span>
+                <span className="self-end text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] sm:self-auto">{e.company}</span>
+                <span className="col-start-2 row-start-2 self-start text-[15px] leading-[1.25] text-[#6b6b68] sm:col-start-auto sm:row-start-auto sm:self-auto sm:text-[16px] sm:text-[#1f1f1f]">
+                  {t(e.role, locale)}
+                </span>
+                {/* years only; "Present" in its grey chip while I'm still there */}
+                <span className="col-start-3 row-span-2 row-start-1 text-right font-mono text-[13px] text-[#1f1f1f] sm:col-start-auto sm:row-span-1 sm:row-start-auto">
+                  20{e.start.slice(3)}—
+                  {e.end ? (
+                    `20${t(e.end, locale).slice(3)}`
+                  ) : (
+                    <span className="inline-block rounded-[6px] bg-[var(--ui-chip)] px-[5px] py-[1px] text-[var(--ui-fg)]">
+                      Present
+                    </span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* Capabilities + Tools, merged (Figma frames 1321316230 / 31): text left,
-          the tools card on the right deals out the tools on click */}
-      <section className="mt-24 grid w-[min(1100px,calc(100vw-40px))] items-center gap-12 md:grid-cols-[minmax(0,480px)_minmax(0,560px)] md:justify-between">
-        <div className="ui-haze-box text-[19px] font-medium leading-[1.3] tracking-[-0.02em] text-[#999] sm:text-[22px]">
-          <h2 className="font-semibold text-[#1f1f1f]">My job as a designer.</h2>
-          {CAPABILITIES.map((para) => (
-            <p key={para} className="mt-[1.3em]">
-              {para}
-            </p>
-          ))}
-        </div>
-        <div>
-          <ToolsDeck />
-        </div>
+      {/* My job as a designer: one centred quote */}
+      <section className="mt-28 flex w-[min(860px,calc(100vw-40px))] flex-col items-center text-center md:mt-40">
+        <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
+          My job as a designer.
+        </h2>
+        <blockquote className="mt-8">
+          {/* the same effect as the intro: words fade in (here once on screen),
+              letters lighten near the cursor */}
+          <LitText
+            paragraphs={[[{ text: `“${JOB_QUOTE}”` }]]}
+            base={INK}
+            lit={GREY}
+            appear="view"
+            className="ui-haze-box text-[26px] font-medium leading-[1.2] tracking-[-0.03em] md:text-[30px]"
+          />
+        </blockquote>
       </section>
 
       {/* the title stays pinned above the pictures while they scroll;
           placeholders until the real GIFs / photos land */}
-      <div className="mt-24 flex w-full justify-center">
+      <div className="mt-28 flex w-full justify-center md:mt-40">
         <OffScreenScroller
           items={OFF_SCREEN}
           title={
