@@ -22,6 +22,8 @@ export type PlaygroundItem = {
     /** story only: the stickers, centred at x/y (% of the photo), w = % of its
      *  width, later ones on top; `spin` = seconds per turn for a still that turns */
     layers?: { src: string; x: number; y: number; w: number; rotate: number; spin?: number }[];
+    /** video only: has a soundtrack, heard in the modal (the card stays muted) */
+    sound?: boolean;
   };
   /** card width on the canvas, in px of the 1440×900 layout (scales with the screen) */
   size: number;
@@ -100,11 +102,11 @@ export const playground: PlaygroundItem[] = [
     mobile: { x: 6, y: -172, size: 136 },
   },
   {
-    id: "club-medgpt",
-    title: "Club MedGPT",
-    tag: "MedGPT · Motion",
-    tools: ["Midjourney", "Figma", "Jitter"],
-    media: { type: "video", src: "/playground/club-medgpt.mp4", width: 1580, height: 1080 },
+    id: "frosted-button",
+    title: "Frosted button",
+    tag: "Motion",
+    tools: ["Figma", "Jitter", "Claude"],
+    media: { type: "video", src: "/playground/frosted-button.mp4", width: 720, height: 720, sound: true },
     size: 190,
     place: { x: -300, y: -255, rotate: 4 },
     mobile: { x: -114, y: -229, size: 192 },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Heatmap } from "@paper-design/shaders-react";
 import { playgroundIntro, type PlaygroundItem } from "@/content/playground";
@@ -78,6 +78,55 @@ function Intro() {
   );
 }
 
+/**
+ * A looping video heard with its sound (the modal: it opens on a click, so the
+ * browser lets it play aloud). A small button in the corner mutes it and turns
+ * the sound back on; if the browser refuses sound, it starts muted.
+ */
+function SoundVideo({ src, className }: { src: string; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.play().catch(() => {
+      v.muted = true;
+      setMuted(true);
+      v.play().catch(() => {});
+    });
+  }, [src]);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !muted;
+    setMuted(!muted);
+    v.play().catch(() => {});
+  };
+  return (
+    <div className="relative size-full">
+      <video ref={ref} src={src} loop playsInline className={className} draggable={false} />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={!muted}
+        aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
+        className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-[6px] bg-black/60 px-2 py-1 font-mono text-[11px] text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/75"
+      >
+        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor" />
+          {muted ? (
+            <path d="M11 6l3.5 4M14.5 6L11 10" />
+          ) : (
+            <path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" />
+          )}
+        </svg>
+        {muted ? "Sound off" : "Sound on"}
+      </button>
+    </div>
+  );
+}
+
 /** The experiment itself: large in the modal, or filling a card's picture. */
 function Media({ item, big = false, lite = false }: { item: PlaygroundItem; big?: boolean; lite?: boolean }) {
   const { media } = item;
@@ -138,6 +187,8 @@ function Media({ item, big = false, lite = false }: { item: PlaygroundItem; big?
         ))}
       </div>
     );
+  // in the modal, a video with a soundtrack plays with its sound
+  if (media.type === "video" && big && media.sound) return <SoundVideo src={media.src} className={cls} />;
   return media.type === "video" ? (
     <LoopVideo src={media.src} className={cls} draggable={false} />
   ) : (

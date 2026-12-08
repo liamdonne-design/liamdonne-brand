@@ -162,10 +162,10 @@ export default function LiveStats() {
 
   const year = now ? new Date(now).getUTCFullYear() : 2026;
   const stats = [
+    { label: "Design tasks completed", value: now ? workCount(now, TICKETS.anchor, TICKETS.perDay, 0, { yearly: true }) : "--" },
     { label: "Slack messages sent", value: now ? workCount(now, SLACK.anchor, SLACK.perDay, 1, { yearly: true }) : "--" },
     { label: "Coffees drunk", value: now ? workCount(now, COFFEES.anchor, COFFEES.perDay, 2, { yearly: true, everyDay: true, from: 8 }) : "--" },
     { label: "Minutes of music", value: now ? listenCount(now, MUSIC.anchor) : "--" },
-    { label: "Design tasks completed", value: now ? workCount(now, TICKETS.anchor, TICKETS.perDay, 0, { yearly: true }) : "--" },
   ];
 
   // one run of figures; the track holds it twice and slides by half, so it loops seamlessly

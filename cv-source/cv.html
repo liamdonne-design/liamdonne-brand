@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  Liam Donne — CV, A4, in the portfolio's look (Geist + Geist Mono, ink #1f1f1f,
+  grey #999, #ebebeb chips, the L.Donne signature, the Info page's layout).
+  Every fact comes from the site or the previous CV. Export:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless
+    --no-pdf-header-footer --print-to-pdf=cv.pdf cv.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Liam Donne — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1f1f1f;
+    --grey: #999;
+    --mid: #6b6b68;
+    --chip: #ebebeb;
+    --line: rgb(0 0 0 / 0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Geist", sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 13mm 14mm 11mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* the site's dot field, very light */
+    background-image: radial-gradient(circle at center, #e2e2e2 0 0.7px, transparent 1px);
+    background-size: 4mm 4mm;
+    background-position: 2mm 2mm;
+  }
+  .panel { background: #fff; }
+  .mono { font-family: "Geist Mono", monospace; }
+  .label {
+    font-family: "Geist Mono", monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+    line-height: 1.3;
+  }
+  .chip {
+    display: inline-block;
+    font-family: "Geist Mono", monospace;
+    font-size: 8.5px;
+    line-height: 1;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: var(--chip);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* ---------- header: the site's mark, portrait, intro ---------- */
+  .mark { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .mark .sig { width: 92px; height: auto; }
+  .mark .est { display: flex; align-items: center; gap: 4px; font-family: "Geist Mono", monospace; font-size: 9px; }
+  .mark .est img { width: 18px; height: auto; }
+  .hero { display: flex; align-items: center; gap: 18px; margin-top: 2mm; }
+  .hero .portrait { width: 30mm; height: 30mm; flex: none; mix-blend-mode: multiply; }
+  .hero h1 { font-size: 27px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+  .hero h1 span { color: var(--grey); }
+  .hero p { margin-top: 9px; font-size: 14.5px; line-height: 1.35; letter-spacing: -0.015em; font-weight: 500; }
+  .hero p + p { margin-top: 5px; }
+  /* "Synapse Medicine", highlighted as in the home page intro */
+  .tag { display: inline-block; border-radius: 4px; background: var(--chip); color: var(--ink); padding: 0 4px 0 3px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; text-decoration: none; }
+  .contact { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .contact a { color: inherit; text-decoration: none; }
+
+  /* ---------- "My 2026 at work", as on the site ---------- */
+  .live { margin-top: 8mm; display: flex; align-items: center; justify-content: space-between; gap: 0; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 7px 0; }
+  .live .title { color: var(--ink); margin-right: 8px; letter-spacing: 0.04em; }
+  .live .item { display: flex; align-items: center; gap: 5px; padding: 0 0 0 8px; border-left: 1px solid var(--line); letter-spacing: 0.04em; }
+  .live .item .chip { font-size: 9px; }
+
+  /* ---------- body: two columns ---------- */
+  .cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 10mm; margin-top: 9mm; }
+  h2.section { margin-bottom: 8px; }
+  .big { font-size: 17px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .big .mono { display: block; color: var(--grey); font-size: 14px; letter-spacing: -0.04em; margin-top: 2px; }
+
+  .jobs { list-style: none; margin-top: 0; border-top: 1px solid var(--line); }
+  .jobs li { display: grid; grid-template-columns: 26px 1fr auto; gap: 0 10px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .logo { width: 26px; height: 26px; border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
+  .logo img { display: block; }
+  .jobs .co { font-size: 11.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .jobs .role { font-size: 10.5px; color: var(--mid); line-height: 1.25; }
+  .jobs .what { font-size: 9.8px; line-height: 1.45; margin-top: 4px; color: var(--ink); }
+  .jobs .yrs { font-family: "Geist Mono", monospace; font-size: 8.5px; white-space: nowrap; padding-top: 1px; }
+
+  .block + .block { margin-top: 9mm; }
+  .work { list-style: none; border-top: 1px solid var(--line); }
+  .work li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5.5px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; letter-spacing: -0.01em; }
+  .work li b { font-weight: 600; }
+
+  .other { list-style: none; border-top: 1px solid var(--line); }
+  .other li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5.5px 0; border-bottom: 1px solid var(--line); font-size: 10px; line-height: 1.35; letter-spacing: -0.01em; }
+  .other li b { font-weight: 600; }
+  .other li .mono { font-size: 8.5px; white-space: nowrap; }
+  .figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .figures .n { font-family: "Geist Mono", monospace; font-size: 20px; letter-spacing: -0.05em; line-height: 1; }
+  .figures .l { font-size: 8.8px; color: var(--mid); line-height: 1.3; margin-top: 3px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips .chip { font-size: 9.5px; padding: 4px 6px; }
+  .edu { font-size: 10.5px; line-height: 1.35; }
+  .edu + .edu { margin-top: 8px; }
+  .edu b { font-weight: 600; }
+  .edu .mono { font-size: 8.5px; color: var(--grey); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .plain { font-size: 10.5px; line-height: 1.4; }
+
+  /* ---------- quote + footer ---------- */
+  .quote { margin-top: auto; text-align: center; font-size: 12px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; padding: 0 12mm; }
+  .foot a { text-decoration: none; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- portrait + intro (Liam's words) -->
+  <div class="hero">
+    <img class="portrait" src="assets/portrait.png" alt="" />
+    <div class="panel">
+      <h1>Liam Donne <span>— Brand Designer</span></h1>
+      <p>Bordeaux-based brand designer with <span class="mono">6+</span> years experience.<br />Currently working at <a class="tag" href="https://www.synapse-medicine.com">Synapse Medicine</a>.</p>
+      <p>My work blends strong conceptual thinking with hands-on execution, from defining brand systems to shipping campaigns, motion assets, and digital content at scale.</p>
+      <div class="contact">
+        <a class="chip" href="mailto:liamdonne@gmail.com">liamdonne@gmail.com</a>
+        <span class="chip">+33 6 37 97 97 33</span>
+        <a class="chip" href="https://www.liamdonne.com">liamdonne.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- "My 2026 at work", the site's live bar, as of the day it was printed -->
+  <div class="live panel">
+    <span class="label title">My 2026 at work</span>
+    <span class="item label">Design tasks completed <span class="chip">256</span></span>
+    <span class="item label">Slack messages sent <span class="chip">4,773</span></span>
+    <span class="item label">Coffees drunk <span class="chip">860</span></span>
+    <span class="item label">Minutes of music <span class="chip">41,551</span></span>
+  </div>
+
+  <div class="cols">
+    <!-- left: experience -->
+    <div>
+      <h2 class="label section panel">Experience</h2>
+      <ul class="jobs panel">
+        <li>
+          <span class="logo" style="background:linear-gradient(135deg,#00A0FF 0%,#0031FF 100%)"><img src="../public/clients/synapse-icon.png" alt="" style="width:50%;height:50%;object-fit:contain;filter:brightness(0) invert(1)" /></span>
+          <div>
+            <p class="co">Synapse Medicine</p>
+            <p class="role">Brand Designer</p>
+            <p class="what">Led the brand refresh from brief to launch. Brand identity, motion system and campaign for MedGPT, the company’s medical AI assistant. Brand tooling built with Claude.</p>
+          </div>
+          <span class="yrs">2024—<span class="chip">Present</span></span>
+        </li>
+        <li>
+          <span class="logo" style="background:#000"><img src="../public/clients/tedx-white.png" alt="" style="width:80%;height:80%;object-fit:contain" /></span>
+          <div>
+            <p class="co">TEDxBordeaux</p>
+            <p class="role">Brand Designer (Volunteer)</p>
+            <p class="what">Two editions, a few hours a week, on the events’ communication: salons, Grandes Conférences and Countdown. Led the 2022 and 2023 posters with ECV students, designed social posts, refreshed the website, and shot photos and videos.</p>
+          </div>
+          <span class="yrs">2022—2024</span>
+        </li>
+        <li>
+          <span class="logo" style="background:#8071D2"><img src="../public/clients/cuidam.png" alt="" style="width:100%;height:100%;object-fit:cover" /></span>
+          <div>
+            <p class="co">Cuidam</p>
+            <p class="role">Founding Designer</p>
+            <p class="what">A student mental-health support initiative I started after graduating. Built its visual identity from zero, and branded a 72-hour charity stream marathon.</p>
+          </div>
+          <span class="yrs">2021—2024</span>
+        </li>
+        <li>
+          <span class="logo" style="background:#111"><img src="../public/clients/wellputt.svg" alt="" style="width:100%;height:100%;object-fit:cover" /></span>
+          <div>
+            <p class="co">Wellputt</p>
+            <p class="role">Art Director</p>
+            <p class="what">Apprentice, then employee. Ran the brand of a company growing mainly in the US, all in English. A multidisciplinary role: social ads, website redesign, custom products on clients’ brand guidelines, photo and video (a TV ad aired on Canal+), and the UX/UI of the V1 of a VR app on Oculus.</p>
+          </div>
+          <span class="yrs">2019—2021</span>
+        </li>
+        <li>
+          <span class="logo" style="background:#6A1A33"><img src="../public/clients/ubb-badge.jpg" alt="" style="width:100%;height:100%;object-fit:cover" /></span>
+          <div>
+            <p class="co">UBB Rugby</p>
+            <p class="role">Design assistant</p>
+            <p class="what">Animated stickers for the club’s Instagram stories, made in Photoshop and After Effects.</p>
+          </div>
+          <span class="yrs">2018—2019</span>
+        </li>
+      </ul>
+
+      <div class="block panel" style="margin-top:9mm">
+        <h2 class="label section">Education</h2>
+        <p class="edu"><span class="mono">2018—2020</span><br /><b>Master’s Degree</b>, Visual Communication &amp; Art Direction<br />Sup de Pub, Bordeaux</p>
+        <p class="edu"><span class="mono">2015—2018</span><br /><b>Bachelor’s Degree</b>, Graphic Design<br />Sup de Pub, Bordeaux</p>
+      </div>
+    </div>
+
+    <!-- right: work, impact, skills -->
+    <div>
+      <div class="block panel">
+        <h2 class="label section">Selected work · liamdonne.com/work</h2>
+        <ul class="work">
+          <li><span><b>MedGPT</b> — Brand Identity</span><span class="chip">Brand</span></li>
+          <li><span><b>MedGPT</b> — Motion Design System</span><span class="chip">Motion</span></li>
+          <li><span><b>MedGPT</b> — Brand Campaign</span><span class="chip">Event</span></li>
+          <li><span><b>Synapse</b> — Branding</span><span class="chip">Brand</span></li>
+          <li><span><b>Synapse</b> — Brand Tooling with AI</span><span class="chip">Tooling</span></li>
+          <li><span><b>Synapse</b> — Motion Design System</span><span class="chip">Motion</span></li>
+          <li><span><b>Cuidam</b> — Brand Identity</span><span class="chip">Brand</span></li>
+          <li><span><b>Cuidam</b> — Event Branding</span><span class="chip">Event</span></li>
+        </ul>
+      </div>
+
+      <!-- other experience, outside design: newest first (Liam's list) -->
+      <div class="block panel">
+        <h2 class="label section">Beyond design</h2>
+        <ul class="other">
+          <li><span><b>Workplace Health &amp; Safety (SST)</b></span><span class="mono">2025</span></li>
+          <li><span><b>Jury member</b> “Art &amp; Creative Director Certification”, Sup de Pub</span><span class="mono">2023—2024</span></li>
+          <li><span><b>English teacher</b>, Studio M &amp; MBWay</span><span class="mono">2023</span></li>
+          <li><span><b>Certified referent</b> “Sexual harassment &amp; sexist behaviour”</span><span class="mono">2021</span></li>
+          <li><span><b>Long-haul flight attendant</b>, Air France</span><span class="mono">2016—2017</span></li>
+        </ul>
+      </div>
+
+      <div class="block panel">
+        <h2 class="label section">Skills</h2>
+        <div class="chips">
+          <span class="chip">Brand identity</span><span class="chip">Visual systems</span><span class="chip">Motion design</span>
+          <span class="chip">Brand guidelines</span><span class="chip">Product brand architecture</span><span class="chip">Health branding</span>
+          <span class="chip">Event design</span><span class="chip">Websites</span><span class="chip">AI brand tooling</span>
+        </div>
+      </div>
+
+      <div class="block panel">
+        <h2 class="label section">Tools</h2>
+        <div class="chips">
+          <span class="chip">Figma</span><span class="chip">Adobe CC</span><span class="chip">Jitter</span><span class="chip">Webflow</span>
+          <span class="chip">Claude</span><span class="chip">Midjourney</span><span class="chip">ChatGPT</span><span class="chip">Notion</span>
+        </div>
+      </div>
+
+      <div class="block panel">
+        <h2 class="label section">Languages</h2>
+        <p class="plain">French &amp; English, native</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- elsewhere online, at the foot -->
+  <div class="foot panel">
+    <a class="label" href="https://www.linkedin.com/in/liam-donne/">LinkedIn · linkedin.com/in/liam-donne</a>
+    <a class="label" href="https://medium.com/@liamdonne_59272">Medium · medium.com/@liamdonne_59272</a>
+  </div>
+</div>
+</body>
+</html>
