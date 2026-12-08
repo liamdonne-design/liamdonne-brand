@@ -80,7 +80,7 @@ function Intro() {
 
 /**
  * A looping video heard with its sound (the modal: it opens on a click, so the
- * browser lets it play aloud). A small button in the corner mutes it and turns
+ * browser lets it play aloud). A small button, top right, mutes it and turns
  * the sound back on; if the browser refuses sound, it starts muted.
  */
 function SoundVideo({ src, className }: { src: string; className: string }) {
@@ -111,17 +111,19 @@ function SoundVideo({ src, className }: { src: string; className: string }) {
         onClick={toggle}
         aria-pressed={!muted}
         aria-label={muted ? "Turn the sound on" : "Turn the sound off"}
-        className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-[6px] bg-black/60 px-2 py-1 font-mono text-[11px] text-white backdrop-blur-sm transition-colors duration-200 hover:bg-black/75"
+        // on: a black square, white icon; off: a grey square, grey icon
+        className={`absolute right-3 top-3 flex size-8 items-center justify-center rounded-[6px] transition-colors duration-200 ${
+          muted ? "bg-[#ebebeb] text-[#999] hover:bg-[#dcdcdc]" : "bg-[#1f1f1f] text-white hover:bg-black"
+        }`}
       >
-        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z" fill="currentColor" />
+        {/* speaker with waves when the sound is on, crossed out when it's off (Liam's icons) */}
+        <svg viewBox="0 0 256 256" className="size-4" fill="currentColor" aria-hidden>
           {muted ? (
-            <path d="M11 6l3.5 4M14.5 6L11 10" />
+            <path d="M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.47L92,162.12V93.88l48-37.34Zm108.49-55.95a12,12,0,0,1-17,17L216,145l-15.51,15.52a12,12,0,0,1-17-17L199,128l-15.52-15.51a12,12,0,0,1,17-17L216,111l15.51-15.51a12,12,0,0,1,17,17L233,128Z" />
           ) : (
-            <path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.8a6 6 0 0 1 0 8.4" />
+            <path d="M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.46L92,162.13V93.87l48-37.33ZM212,128a44,44,0,0,1-11,29.11,12,12,0,1,1-18-15.88,20,20,0,0,0,0-26.43,12,12,0,0,1,18-15.86A43.94,43.94,0,0,1,212,128Zm40,0a83.87,83.87,0,0,1-21.39,56,12,12,0,0,1-17.89-16,60,60,0,0,0,0-80,12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z" />
           )}
         </svg>
-        {muted ? "Sound off" : "Sound on"}
       </button>
     </div>
   );
