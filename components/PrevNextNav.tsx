@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Previous / next project at the foot of a case study. When the two don't
- * fit on one line (phones, long titles), only "Next project" stays, on the
- * right. The previous one is kept out of the flow (not removed) so its width
- * can still be measured when the screen grows again.
+ * fit on one line (phones, long titles), only "Next project" stays; on a
+ * phone it then takes the full width, its label on the left, the card a
+ * little bigger. The previous one is kept out of the flow (not removed) so
+ * its width can still be measured when the screen grows again.
  */
 export default function PrevNextNav({ previous, next }: { previous: ReactNode; next: ReactNode }) {
   const nav = useRef<HTMLElement>(null);
@@ -19,9 +20,15 @@ export default function PrevNextNav({ previous, next }: { previous: ReactNode; n
     const el = nav.current;
     if (!el) return;
     const measure = () => {
-      if (!prev.current || !nxt.current) return;
+      const n = nxt.current;
+      if (!prev.current || !n) return;
       const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      setFits(prev.current.offsetWidth + gap + nxt.current.offsetWidth <= el.clientWidth);
+      // "next" stretches when alone: read its natural width, not the stretched one
+      const w = n.style.width;
+      n.style.width = "max-content";
+      const natural = n.offsetWidth;
+      n.style.width = w;
+      setFits(prev.current.offsetWidth + gap + natural <= el.clientWidth);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -30,6 +37,12 @@ export default function PrevNextNav({ previous, next }: { previous: ReactNode; n
   }, []);
 
   const prevHidden = fits === null ? "max-sm:invisible max-sm:absolute" : fits ? "" : "invisible absolute";
+  // "next" alone on a phone: full width, its label on the left, the card a
+  // little bigger; on larger screens it keeps its place on the right
+  const nextLayout =
+    fits === true
+      ? "ml-auto w-max items-end"
+      : "ml-auto w-max items-end max-sm:ml-0 max-sm:w-full max-sm:items-start max-sm:text-[14px] max-sm:[&_a]:w-full";
   return (
     <nav
       ref={nav}
@@ -38,7 +51,7 @@ export default function PrevNextNav({ previous, next }: { previous: ReactNode; n
       <div ref={prev} aria-hidden={fits === false || undefined} className={`flex w-max flex-col items-start gap-4 ${prevHidden}`}>
         {previous}
       </div>
-      <div ref={nxt} className="ml-auto flex w-max flex-col items-end gap-4">
+      <div ref={nxt} className={`flex flex-col gap-4 ${nextLayout}`}>
         {next}
       </div>
     </nav>

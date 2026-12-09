@@ -101,11 +101,12 @@ function Signature({ take }: { take: number }) {
 
 /**
  * Signature + "[EST] ‘97", centred at the top of the new pages;
- * the footer passes its own `line` (©2026) in the same mono style.
+ * the footer passes its own `line` in the same mono style, or `false` for
+ * the signature alone.
  * Hovering the signature rubs it out and writes it again (see Signature);
  * bumping `take` remounts the paths so it replays on every hover.
  */
-export default function SiteMark({ line }: { line?: ReactNode }) {
+export default function SiteMark({ line }: { line?: ReactNode | false }) {
   const [take, setTake] = useState(0);
   return (
     <div className="ui-haze flex flex-col items-center gap-[10px] text-[var(--ui-fg)]">
@@ -118,6 +119,7 @@ export default function SiteMark({ line }: { line?: ReactNode }) {
       >
         <Signature take={take} />
       </Link>
+      {line !== false && (
       <p className="flex items-center gap-[6px] font-mono text-[12px] leading-[1.3]">
         {line ?? (
           <>
@@ -127,6 +129,7 @@ export default function SiteMark({ line }: { line?: ReactNode }) {
           </>
         )}
       </p>
+      )}
     </div>
   );
 }

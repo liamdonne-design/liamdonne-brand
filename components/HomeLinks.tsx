@@ -1,5 +1,5 @@
 /** Email · Linkedin · Medium (home footer and site header); underline on hover. */
-export default function HomeLinks({ links }: { links: { label: string; href: string }[] }) {
+export default function HomeLinks({ links, after }: { links: { label: string; href: string }[]; after?: string }) {
   return (
     <div className="ui-haze flex">
       {links.map((l) => {
@@ -17,6 +17,8 @@ export default function HomeLinks({ links }: { links: { label: string; href: str
           </a>
         );
       })}
+      {/* a plain line after the links (the footer's ©2026), medium, in the grey of the Work page roles */}
+      {after && <span className="px-2 py-1 font-mono text-[10px] font-medium leading-[1.3] text-[#999]">{after}</span>}
     </div>
   );
 }
