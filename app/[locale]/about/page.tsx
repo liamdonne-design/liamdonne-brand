@@ -38,21 +38,25 @@ const SHOW_CLIENTS = false;
 // the Education card, hidden for now (set to true to show it again)
 const SHOW_EDUCATION = false;
 
-// AI tools built with Claude, each opening its Claude artifact (texts as in the Playground)
+// AI tools built with Claude: a click opens the recording (the artifacts stay inside Synapse)
 const AI_TOOLS: AiTool[] = [
   {
     title: "Shader",
     tag: "Claude Artifact",
     text: "To replace a paid tool and set my own rules, I designed and built Shader, an in-house tool that turns the Synapse visual identity into living, interactive backgrounds. Anyone on the team can explore endless on-brand variations, then export them straight to our website.",
-    href: "https://claude.ai/artifact/HYHLctQGzemm9b7U2Gu7iF",
     video: "/playground/shader.mp4",
+    // the controls on the left are what matters: crop from the right
+    position: "left",
+    width: 1120,
+    height: 642,
   },
   {
     title: "Compressor",
     tag: "Claude Artifact",
     text: "Compressor flips the usual logic of file optimization. Instead of asking how small a file can get, you choose where it’s going: blog, newsletter, email, LinkedIn. The tool applies that destination’s guidelines and compresses just enough to meet them, with no visible loss of quality.",
-    href: "https://claude.ai/artifact/45KB6yH4CYpVmAyJn6ua9X",
     video: "/playground/compressor.mp4",
+    width: 1120,
+    height: 848,
   },
 ];
 
