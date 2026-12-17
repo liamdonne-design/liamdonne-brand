@@ -8,7 +8,7 @@ import { useFluidHover, useRegisterFluidHoverItem } from "@/hooks/use-fluid-hove
 const TABS = [
   { label: "Work", href: "/work" },
   { label: "Playground", href: "/playground" },
-  { label: "Info", href: "/about" },
+  { label: "About", href: "/about" },
 ];
 
 function Tab({
@@ -41,7 +41,7 @@ function Tab({
 }
 
 /**
- * Work / Playground / Info tabs (Figma "Work" page). The current section sits
+ * Work / Playground / About tabs (Figma "Work" page). The current section sits
  * on a grey pill; a Fluid hover highlight glides between tabs under the cursor.
  */
 export default function SiteTabs() {
@@ -59,7 +59,12 @@ export default function SiteTabs() {
             registerItem={hover.registerItem}
             href={t.href}
             label={t.label}
-            active={pathname === t.href || pathname.startsWith(`${t.href}/`)}
+            // Illustration is a tab of the Playground
+            active={
+              pathname === t.href ||
+              pathname.startsWith(`${t.href}/`) ||
+              (t.href === "/playground" && pathname.startsWith("/illustration"))
+            }
           />
         ))}
       </div>

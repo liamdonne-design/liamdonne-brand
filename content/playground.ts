@@ -6,6 +6,8 @@
 export type PlaygroundItem = {
   id: string;
   title: string;
+  /** when it was made, shown under the card as on ericsin.com/archives ("25.12.2025") */
+  date?: string;
   /** short label under the title, e.g. client or medium */
   tag: string;
   /** tools used, shown as chips in the modal */
@@ -62,34 +64,6 @@ export const playground: PlaygroundItem[] = [
     size: 170,
     place: { x: -425, y: -80, rotate: -5 },
     mobile: { x: 168, y: -220, size: 106 },
-  },
-  {
-    id: "compressor",
-    title: "Compressor",
-    tag: "In-house tool",
-    tools: ["Claude Artifact"],
-    text: [
-      "Compressor flips the usual logic of file optimization. Instead of asking how small a file can get, you choose where it’s going: blog, newsletter, email, LinkedIn. The tool applies that destination’s guidelines and compresses just enough to meet them, with no visible loss of quality.",
-    ],
-    // screen recording, 1920×1452 at the source
-    media: { type: "video", src: "/playground/compressor.mp4", width: 1120, height: 848 },
-    size: 250,
-    place: { x: 127, y: 168, rotate: 4 },
-    mobile: { x: -109, y: 163, size: 168 },
-  },
-  {
-    id: "shader",
-    title: "Shader",
-    tag: "Synapse · In-house tool",
-    tools: ["Claude Artifact"],
-    text: [
-      "To replace a paid tool and set my own rules, I designed and built Shader, an in-house tool that turns the Synapse visual identity into living, interactive backgrounds. Anyone on the team can explore endless on-brand variations, then export them straight to our website.",
-    ],
-    // screen recording, 1920×1102 at the source
-    media: { type: "video", src: "/playground/shader.mp4", width: 1120, height: 642 },
-    size: 250,
-    place: { x: -104, y: 117, rotate: -4 },
-    mobile: { x: 12, y: 67, size: 178 },
   },
   {
     id: "j-edgar-hover",

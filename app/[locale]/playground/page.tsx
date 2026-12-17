@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { playground } from "@/content/playground";
-import PlaygroundCanvas from "@/components/PlaygroundCanvas";
+import { feedItems } from "@/content/playground-feed";
+import PlaygroundFeed from "@/components/PlaygroundFeed";
 
-export const metadata: Metadata = { title: "Playground", alternates: { canonical: "/playground" } };
+export const metadata: Metadata = {
+  title: "Playground",
+  alternates: { canonical: "/playground" },
+};
 
-/** Playground (Figma "Playground"): dark canvas of side-project stickers. */
+/** Playground: experiments and illustrations together, in one feed (after Figma Community). */
 export default async function Playground({
   params,
 }: {
@@ -16,9 +19,8 @@ export default async function Playground({
   setRequestLocale(locale);
 
   return (
-    // data-dark-page turns the whole page (header + dot field) dark, see globals.css
-    <div data-dark-page>
-      <PlaygroundCanvas items={playground} />
+    <div>
+      <PlaygroundFeed items={feedItems} />
     </div>
   );
 }

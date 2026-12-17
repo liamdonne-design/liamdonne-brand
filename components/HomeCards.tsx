@@ -12,7 +12,7 @@ const MotionLink = motion.create(Link);
 const ease = { duration: 0.6, ease: [0.45, 0, 0.25, 1] } as const;
 
 /**
- * The three polaroid-style cards on the home page (Work, Playground, Info).
+ * The three polaroid-style cards on the home page (Work, Playground, About).
  * Sized in em so the whole row scales from one font-size: 17.5px on desktop
  * matches the Figma frame (131px picture, 10px padding, 15px radius).
  * Hover/focus straightens, gently lifts and darkens the card on a soft ease-in-out.
@@ -91,15 +91,15 @@ export default function HomeCards() {
   return (
     <nav aria-label="Main" className="flex items-center gap-[0.5em] text-[11.5px] sm:text-[17.5px]">
       <WorkPreview show={work} />
-      <Card href="/work" label="Work" tilt={4.1} caption="Discover my latest projects" onHover={setWork}>
+      <Card href="/work" label="Work" tilt={4.1} caption="Selected projects" onHover={setWork}>
         <Image src="/home/work.jpg" alt="" fill sizes="132px" className="scale-[1.06] object-cover object-top" priority />
       </Card>
-      <Card href="/playground" label="Playground" tilt={-4.83} caption="Check out my fun experiments" labelFirst>
+      <Card href="/playground" label="Playground" tilt={-4.83} caption="Illustrations and experiments" labelFirst>
         {/* a GIF, not a video: iPhones (Low Power Mode, preloader) can refuse to autoplay video */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/playground.gif" alt="" className="absolute inset-0 size-full object-cover" />
       </Card>
-      <Card href="/about" label="Info" tilt={4.22} caption="Who am I? Click to know">
+      <Card href="/about" label="About" tilt={4.22} caption="Skills & experience">
         {/* animated GIF: plain img keeps the animation */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/info.gif" alt="" className="absolute inset-0 size-full object-cover" />

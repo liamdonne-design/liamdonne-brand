@@ -1,7 +1,6 @@
 "use client";
 
 import { contactEmail, mediumProfile, socials } from "@/content/about";
-import { usePathname } from "@/i18n/navigation";
 import HomeLinks from "./HomeLinks";
 import LDMonogram from "./LDMonogram";
 
@@ -21,8 +20,8 @@ const LINKS = [
  * Playground, which doesn't scroll, only the links, pinned bottom-centre.
  */
 export default function SiteFooter() {
-  const pathname = usePathname();
-  const pinned = pathname === "/playground";
+  // every page scrolls now, the Playground feed included
+  const pinned = false;
   return (
     <footer
       className={

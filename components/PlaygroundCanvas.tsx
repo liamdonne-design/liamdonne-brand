@@ -130,7 +130,7 @@ function SoundVideo({ src, className }: { src: string; className: string }) {
 }
 
 /** The experiment itself: large in the modal, or filling a card's picture. */
-function Media({ item, big = false, lite = false }: { item: PlaygroundItem; big?: boolean; lite?: boolean }) {
+export function Media({ item, big = false, lite = false }: { item: PlaygroundItem; big?: boolean; lite?: boolean }) {
   const { media } = item;
   const cls = "block size-full object-cover";
   // the canvas explorer repeats cards dozens of times, more than the browser
