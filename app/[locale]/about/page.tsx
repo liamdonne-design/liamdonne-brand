@@ -33,8 +33,6 @@ const INTRO: LitRun[][] = [
   [{ text: "I’m currently based in Bordeaux, France." }],
 ];
 
-// the "Clients I’ve worked with" logo wall, hidden for now
-const SHOW_CLIENTS = false;
 // the Education card, hidden for now (set to true to show it again)
 const SHOW_EDUCATION = false;
 
@@ -142,20 +140,6 @@ export default async function AboutPage({
       <div className="ui-haze-box mt-24 w-full">
         <LiveStats />
       </div>
-
-      {/* the companies I worked at and the clients I worked for: one logo at a
-          time fades to another (Framer "Logo Wall"). Hidden for now (Liam's
-          call): set SHOW_CLIENTS to true to bring it back. */}
-      {SHOW_CLIENTS && (
-        <section className="mt-24 w-[min(440px,calc(100vw-40px))]">
-          <h2 className="ui-haze mx-auto w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
-            Clients I’ve worked with
-          </h2>
-          <div className="ui-haze-box mt-6">
-            <LogoWall logos={logoWall} columns={4} rows={1} />
-          </div>
-        </section>
-      )}
 
       {/* Experience: the headline and span on the left, one row per role on the
           right (company, role, years), as in the reference Liam sent */}
@@ -282,6 +266,17 @@ export default async function AboutPage({
         </h2>
         <div className="mt-8">
           <AiTools tools={AI_TOOLS} />
+        </div>
+      </section>
+
+      {/* the companies I worked at and the clients I worked for: one logo at a
+        time fades to another (Framer "Logo Wall"). Shown under the AI tools. */}
+      <section className="mt-32 w-[min(440px,calc(100vw-40px))] md:mt-44">
+        <h2 className="ui-haze mx-auto w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
+          Clients I’ve worked with
+        </h2>
+        <div className="ui-haze-box mt-6">
+          <LogoWall logos={logoWall} columns={4} rows={1} />
         </div>
       </section>
 
