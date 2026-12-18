@@ -12,6 +12,9 @@ export type PlaygroundItem = {
   tag: string;
   /** tools used, shown as chips in the modal */
   tools: string[];
+  /** a white-background visual: gets a grey hairline so it doesn't melt into
+   *  the page (visuals with their own background show no frame) */
+  framed?: boolean;
   text?: string[];
   /** "heatmap" = a black-on-transparent SVG run through the animated Paper
    *  heatmap shader (after Framer's Heatmap Effect); "story" = a photo with
@@ -42,6 +45,15 @@ export const playgroundIntro = ["Discover some of my experiments,", "tests and d
 
 export const playground: PlaygroundItem[] = [
   {
+    id: "piggy-bank-statement-import",
+    title: "Piggy bank statement import",
+    tag: "Motion",
+    tools: ["Figma", "Jitter", "Claude"],
+    media: { type: "video", src: "/playground/piggy-bank-statement-import.mp4", width: 1080, height: 1080 },
+    size: 170,
+    place: { x: 0, y: 0, rotate: 0 },
+  },
+  {
     id: "ubb-social-stickers",
     title: "UBB social stickers",
     tag: "Union Bordeaux Bègles · Animated stickers",
@@ -70,6 +82,7 @@ export const playground: PlaygroundItem[] = [
     title: "J. Edgar “Hover”",
     tag: "Portrait",
     tools: ["Midjourney", "Figma", "Jitter"],
+    framed: true,
     media: { type: "video", src: "/playground/j-edgar-hover.mp4", width: 1080, height: 1080 },
     size: 170,
     place: { x: 295, y: -262, rotate: -4 },
@@ -80,6 +93,7 @@ export const playground: PlaygroundItem[] = [
     title: "Frosted button",
     tag: "Motion",
     tools: ["Figma", "Jitter", "Claude"],
+    framed: true,
     media: { type: "video", src: "/playground/frosted-button.mp4", width: 720, height: 720, sound: true },
     size: 170,
     place: { x: -300, y: -255, rotate: 4 },
@@ -90,6 +104,7 @@ export const playground: PlaygroundItem[] = [
     title: "Border Beam",
     tag: "MedGPT · Motion",
     tools: ["Figma", "Claude"],
+    framed: true,
     media: { type: "video", src: "/playground/border-beam.mp4", width: 1280, height: 758 },
     size: 260,
     place: { x: 440, y: 130, rotate: -3 },

@@ -234,7 +234,7 @@ export default function PlaygroundFeed({ items }: { items: PlaygroundItem[] }) {
                       type="button"
                       data-cursor-tooltip="View details"
                       onClick={() => setOpen(it)}
-                      className="block w-full overflow-hidden rounded-[12px] border border-[#e6e6e6] transition-[border-color] duration-200 hover:border-[#cfcfcf]"
+                      className={`block w-full overflow-hidden rounded-[12px] ${it.framed ? "border border-[#e6e6e6] transition-[border-color] duration-200 hover:border-[#cfcfcf]" : ""}`}
                       style={{
                         aspectRatio: `${it.media.width} / ${it.media.height}`,
                       }}
@@ -300,7 +300,7 @@ export default function PlaygroundFeed({ items }: { items: PlaygroundItem[] }) {
               }}
             >
               <div
-                className="w-full overflow-hidden rounded-[12px] border border-[#e6e6e6]"
+                className={`w-full overflow-hidden rounded-[12px] ${open.framed ? "border border-[#e6e6e6]" : ""}`}
                 style={{
                   aspectRatio: `${open.media.width} / ${open.media.height}`,
                 }}
