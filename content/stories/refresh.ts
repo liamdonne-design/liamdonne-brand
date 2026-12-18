@@ -62,7 +62,7 @@ export const refreshStory: StorySection[] = [
     title: p("The Vision"),
     body: [
       p("Synapse keeps growing in France and the US, and design has become central to it, in the product as much as in the business."),
-      p("In 2026, we started exploring and testing new AI tools to scale the brand more easily, take the most time-consuming tasks off the designer’s plate, and let everyone at Synapse be a designer at their own level: presentations, one-pagers, studies. That work became its own case study: [Synapse — Brand Tooling with AI](/work/synapse-brand-tooling)."),
+      p("In 2026, we started exploring and testing new AI tools to scale the brand more easily, take the most time-consuming tasks off the designer’s plate, and let everyone at Synapse be a designer at their own level: presentations, one-pagers, studies."),
     ],
     media: [
       // presentations anyone at Synapse can make: the deck templates

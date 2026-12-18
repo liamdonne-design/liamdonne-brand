@@ -153,6 +153,7 @@ const rawProjects: Project[] = [
     keepCoverRatio: true,
     hero: { type: "video", src: "/work/medgpt-motion-system/bento.mp4", ratio: "16/9" },
     overviewMedia: [{ type: "video", src: "/work/medgpt-motion-system/app-question-answer.mp4", ratio: "16/9", outline: true }],
+    medium: "https://medium.com/@liamdonne_59272/medgpt-motion-design-system-bc8d5bb79ae2",
     story: medgptMotionStory,
     gallery: [],
     ready: true,
@@ -182,6 +183,7 @@ const rawProjects: Project[] = [
     },
     cover: { type: "video", src: "/work/synapse-manifestation-event/cover.mp4", ratio: "16/9" },
     overviewMedia: [{ type: "image", src: "/work/synapse-manifestation-event/bento-board.jpg", ratio: "16/9" }],
+    medium: "https://medium.com/@liamdonne_59272/medgpt-brand-campaign-97626dcf1372",
     story: libertyStory,
     gallery: [],
     ready: true,
@@ -247,7 +249,7 @@ const rawProjects: Project[] = [
     overviewMedia: [{ type: "image", src: "/work/synapse-corporate-refresh/slides.jpg", ratio: "2000/967" }],
     story: toolingStory,
     gallery: [],
-    ready: true,
+    ready: false, // hidden from Work for now (case study kept)
   },
   {
     slug: "synapse-motion-identity",
