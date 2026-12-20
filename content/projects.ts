@@ -185,8 +185,13 @@ const rawProjects: Project[] = [
     medium: "https://medium.com/@liamdonne_59272/medgpt-brand-campaign-97626dcf1372",
     // key results, running at the foot of the case study
     stats: [
+      // sign-ups: about 100 a week before the campaign, 1,000+ after Santexpo
+      { label: L("Weekly sign-ups after Santexpo"), value: "+900%" },
+      // LinkedIn, 19 April – 30 May 2026: 102,479 impressions
+      { label: L("LinkedIn impressions around the campaign"), value: "100k+" },
+      // LinkedIn organic impressions, May 2026 (93,943) vs April
+      { label: L("LinkedIn impressions in May vs April"), value: "+497%" },
       { label: L("Tote bags handed out"), value: "5,000" },
-      { label: L("Team debrief score"), value: "4.76/5" },
     ],
     story: libertyStory,
     gallery: [],
