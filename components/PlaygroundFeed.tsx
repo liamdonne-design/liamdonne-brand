@@ -135,8 +135,6 @@ function Like({
   );
 }
 
-type Sort = "recent" | "liked";
-
 /** How many columns fit the screen */
 function useColumns() {
   const [n, setN] = useState(4);
@@ -156,26 +154,24 @@ function useColumns() {
  * The Playground as a feed, after Figma Community: masonry columns where each
  * card is the visual at its own proportions, framed with a grey hairline;
  * under each, the file name on the left and a like button on the right.
- * RECENT / MOST LIKED sorts it (RECENT by default, the list's own order).
+ * ALL / DESIGN / ILLUSTRATION filters it (ALL by default).
  * A click opens the piece over the blurred page, its name top left, "Esc to
  * close" and a cross top right, the tools under it.
  */
-export default function PlaygroundFeed({ items }: { items: PlaygroundItem[] }) {
+export default function PlaygroundFeed({
+  all,
+  design,
+  illustration,
+}: {
+  all: PlaygroundItem[];
+  design: PlaygroundItem[];
+  illustration: PlaygroundItem[];
+}) {
   const [open, setOpen] = useState<PlaygroundItem | null>(null);
-  const [sort, setSort] = useState<Sort>("recent");
+  const [tab, setTab] = useState<"all" | "design" | "illustration">("all");
   const { counts, liked, toggle } = useLikes();
   const n = useColumns();
-
-  // sorted once on demand, not on every like, so cards don't jump under the cursor
-  const [order, setOrder] = useState(items);
-  const pick = (s: Sort) => {
-    setSort(s);
-    setOrder(
-      s === "recent"
-        ? items
-        : [...items].sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0)),
-    );
-  };
+  const order = tab === "all" ? all : tab === "design" ? design : illustration;
 
   // each piece goes to the shortest column, so the feed reads left to right
   const columns: PlaygroundItem[][] = Array.from({ length: n }, () => []);
@@ -201,22 +197,23 @@ export default function PlaygroundFeed({ items }: { items: PlaygroundItem[] }) {
     <>
       <CursorTooltip>
         <div className="mx-auto mt-16 w-full max-w-[1376px] px-4 sm:px-[71px]">
-          {/* sort, above the first project */}
-          <div role="tablist" aria-label="Sort" className="mb-5 flex gap-4">
+          {/* the two sets, above the first project */}
+          <div role="tablist" aria-label="Category" className="mb-5 flex gap-4">
             {(
               [
-                ["recent", "Recent"],
-                ["liked", "Most liked"],
+                ["all", "All"],
+                ["design", "Design"],
+                ["illustration", "Illustration"],
               ] as const
             ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 role="tab"
-                aria-selected={sort === id}
-                onClick={() => pick(id)}
+                aria-selected={tab === id}
+                onClick={() => setTab(id)}
                 className={`font-mono text-[12px] uppercase leading-[1.3] tracking-[0.04em] transition-colors duration-200 ${
-                  sort === id
+                  tab === id
                     ? "text-[#1f1f1f]"
                     : "text-[#999] hover:text-[#1f1f1f]"
                 }`}

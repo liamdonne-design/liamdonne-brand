@@ -45,6 +45,16 @@ export const playgroundIntro = ["Discover some of my experiments,", "tests and d
 
 export const playground: PlaygroundItem[] = [
   {
+    id: "design-team-component",
+    title: "Design team component",
+    tag: "Interaction",
+    tools: ["Figma", "Claude"],
+    media: { type: "video", src: "/playground/design-team-component.mp4", width: 1700, height: 1700 },
+    framed: true,
+    size: 170,
+    place: { x: 0, y: 0, rotate: 0 },
+  },
+  {
     id: "piggy-bank-statement-import",
     title: "Piggy bank statement import",
     tag: "Motion",

@@ -6,7 +6,6 @@ import { medgptStory } from "./stories/medgpt";
 import { medgptMotionStory } from "./stories/medgpt-motion";
 import { motionStory } from "./stories/motion";
 import { refreshStory } from "./stories/refresh";
-import { toolingStory } from "./stories/tooling";
 
 /** "placeholder" = a visual still to come: a grey frame showing `note`. */
 export type MediaType = "image" | "video" | "placeholder" | "slideshow" | "audio";
@@ -233,38 +232,8 @@ const rawProjects: Project[] = [
     ready: true,
   },
   {
-    slug: "synapse-brand-tooling",
-    index: "04",
-    client: "Synapse Medicine",
-    title: L("Synapse — Brand Tooling with AI"),
-    role: L("Brand Designer", "Designer de marque"),
-    team: [L("Design & Product")],
-    year: "2026",
-    scope: [L("Brand tooling"), L("AI workflows"), L("Brand system")],
-    industry: [L("Healthcare"), L("Technology"), L("AI")],
-    kind: [L("Tooling")],
-    tags: [L("Brand tooling", "Outils de marque"), L("AI workflows", "Workflows IA")],
-    summary: L(
-      "Turning a brand into tools the whole company can use, built with Claude.",
-      "Faire d'une marque des outils pour toute l'entreprise, construits avec Claude."
-    ),
-    overview: {
-      headline: L("A brand that doesn’t wait for a designer"),
-      body: [
-        L("After the Synapse refresh, I was still the only brand designer, for a company of 50 to 100 people who all needed on-brand slides, documents, visuals and signatures. For the first six months, there wasn’t even a marketing team."),
-        L("So rather than making every asset myself, I gave each team the level of freedom it needed. When Claude arrived at Synapse in early 2026, I turned the brand into tools anyone can use: the Synapse brand system in Claude, an email-signature generator, Compressor and Shader."),
-      ],
-    },
-    cover: { type: "video", src: "/playground/shader.mp4", ratio: "1120/642" },
-    // the 2025 deck templates: where the brand stood before the tools
-    overviewMedia: [{ type: "image", src: "/work/synapse-corporate-refresh/slides.jpg", ratio: "2000/967" }],
-    story: toolingStory,
-    gallery: [],
-    ready: false, // hidden from Work for now (case study kept)
-  },
-  {
     slug: "synapse-motion-identity",
-    index: "05",
+    index: "04",
     client: "Synapse Medicine",
     title: L("Synapse — Motion Design System"),
     role: L("Brand Designer", "Designer de marque"),
@@ -294,7 +263,7 @@ const rawProjects: Project[] = [
   },
   {
     slug: "synapse-branding",
-    index: "06",
+    index: "05",
     client: "Synapse Medicine",
     title: L("Synapse — Branding"),
     role: L("Brand Designer", "Designer de marque"),
@@ -326,7 +295,7 @@ const rawProjects: Project[] = [
   },
   {
     slug: "cuidam-hearts-event",
-    index: "07",
+    index: "06",
     client: "Cuidam",
     title: L("Cuidam — Event Branding"),
     role: L("Founding Designer", "Designer fondateur"),
@@ -379,7 +348,7 @@ const rawProjects: Project[] = [
   },
   {
     slug: "cuidam-corporate-branding",
-    index: "08",
+    index: "07",
     client: "Cuidam",
     title: L("Cuidam — Brand Identity"),
     role: L("Founding Designer", "Designer fondateur"),
@@ -449,7 +418,7 @@ export const companies: Company[] = [
     about: L(
       "An AI medical decision-support company built on one idea: simplifying medical complexity without losing rigor. As sole brand designer, I gave that idea a shape: a refreshed identity, a family of product brands and a motion language."
     ),
-    slugs: ["synapse-brand-tooling", "synapse-motion-identity", "synapse-branding"],
+    slugs: ["synapse-motion-identity", "synapse-branding"],
   },
   {
     name: "Cuidam",

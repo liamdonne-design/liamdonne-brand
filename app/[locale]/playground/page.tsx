@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { feedItems } from "@/content/playground-feed";
+import {
+  designItems,
+  feedItems,
+  illustrationItems,
+} from "@/content/playground-feed";
 import PlaygroundFeed from "@/components/PlaygroundFeed";
 
 export const metadata: Metadata = {
@@ -20,7 +24,11 @@ export default async function Playground({
 
   return (
     <div>
-      <PlaygroundFeed items={feedItems} />
+      <PlaygroundFeed
+        all={feedItems}
+        design={designItems}
+        illustration={illustrationItems}
+      />
     </div>
   );
 }

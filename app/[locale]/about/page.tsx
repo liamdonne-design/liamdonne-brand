@@ -34,7 +34,6 @@ const INTRO: LitRun[][] = [
 ];
 
 // the Education card, hidden for now (set to true to show it again)
-const SHOW_EDUCATION = false;
 
 // AI tools built with Claude: a click opens the recording (the artifacts stay inside Synapse)
 const AI_TOOLS: AiTool[] = [
@@ -60,18 +59,9 @@ const AI_TOOLS: AiTool[] = [
 
 // Education, as on the CV
 const EDUCATION = [
-  {
-    years: "2018—2020",
-    degree: "Master’s Degree",
-    field: "Visual Communication & Art Direction",
-    school: "Sup de Pub, Bordeaux",
-  },
-  {
-    years: "2015—2018",
-    degree: "Bachelor’s Degree",
-    field: "Graphic Design",
-    school: "Sup de Pub, Bordeaux",
-  },
+  { degree: "Master’s degree (M2)", field: "Digital Communication & Strategy, UX Management", years: "2019—2020" },
+  { degree: "Master’s degree (M1)", field: "Visual Communication, Art Direction", years: "2018—2019" },
+  { degree: "BTS (Higher National Diploma)", field: "Graphic Design", years: "2015—2018" },
 ];
 
 // My job as a designer, set as a quote (Liam's own words)
@@ -217,29 +207,44 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Education: the two degrees side by side, in a grey card */}
-      {SHOW_EDUCATION && (
-        <section className="mt-24 w-[min(1100px,calc(100vw-40px))]">
-          <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
-            Education
-          </h2>
-          <div className="mt-8 grid gap-6 rounded-[16px] bg-[var(--ui-chip)] p-6 sm:grid-cols-2 sm:gap-10 sm:p-8">
+      {/* Education: laid out exactly like the experience above */}
+      <section className="mt-24 w-[min(1100px,calc(100vw-40px))]">
+        <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
+          Education
+        </h2>
+        <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,660px)] md:gap-12">
+          <p className="ui-haze-box h-fit w-fit text-[26px] font-medium leading-[1.15] tracking-[-0.03em] md:text-[30px]">
+            Master’s in communication
+            <br />
+            &amp; art direction
+            <span className="mt-1 block font-mono text-[22px] tracking-[-0.04em] text-[#999] md:text-[26px]">
+              2015—2020
+            </span>
+          </p>
+          <ul className="ui-haze-box border-t border-black/10!">
             {EDUCATION.map((d) => (
-              <div key={d.degree}>
-                <p className="font-mono text-[13px] leading-[1.3] text-[#999]">
+              <li
+                key={d.degree}
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-0.5 border-b border-black/10! py-4 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.3fr)_120px] sm:gap-x-6"
+              >
+                <span className="row-span-2 flex size-[44px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#EB662C] sm:row-span-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/clients/supdepub.png" alt="" className="size-full object-cover" />
+                </span>
+                <span className="self-end text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] sm:self-auto">
+                  {d.degree}
+                </span>
+                <span className="col-start-2 row-start-2 self-start text-[15px] leading-[1.25] text-[#6b6b68] sm:col-start-auto sm:row-start-auto sm:self-auto sm:text-[16px] sm:text-[#1f1f1f]">
+                  {d.field}
+                </span>
+                <span className="col-start-3 row-span-2 row-start-1 text-right font-mono text-[13px] text-[#1f1f1f] sm:col-start-auto sm:row-span-1 sm:row-start-auto">
                   {d.years}
-                </p>
-                <p className="mt-2 text-[16px] leading-[1.35] tracking-[-0.02em] text-[var(--ui-fg)]">
-                  <span className="font-semibold">{d.degree}</span>, {d.field}
-                </p>
-                <p className="text-[16px] leading-[1.35] tracking-[-0.02em] text-[#6b6b68]">
-                  {d.school}
-                </p>
-              </div>
+                </span>
+              </li>
             ))}
-          </div>
-        </section>
-      )}
+          </ul>
+        </div>
+      </section>
 
       {/* My job as a designer: one centred quote */}
       <section className="mt-32 flex w-[min(860px,calc(100vw-40px))] flex-col items-center text-center md:mt-44">

@@ -3,7 +3,7 @@ import type { Media, StorySection } from "../projects";
 /**
  * Synapse — Branding: the brand refresh (2024–2025). What came after, the
  * brand turned into tools with Claude (2026), is its own project
- * (stories/tooling.ts, split out on Liam's call, 2026-11-20). Laid out like Eric Sin's case-study
+ * (a tooling case study was split out on 2026-11-20, then dropped). Laid out like Eric Sin's case-study
  * pages (ericsin.com/work/VICTORY-PLUS): the overview, then short chapters
  * (no numbers, Liam's call), each a short text and its visuals. Visuals keep the order of
  * Liam's figma.site page, with the three routes board for the research.
@@ -58,7 +58,7 @@ export const refreshStory: StorySection[] = [
     ],
   },
   {
-    // after Eric Sin's "The Vision" (Liam, 2026-11-20); links to the tooling case study
+    // after Eric Sin's "The Vision" (Liam, 2026-11-20)
     title: p("The Vision"),
     body: [
       p("Synapse keeps growing in France and the US, and design has become central to it, in the product as much as in the business."),
