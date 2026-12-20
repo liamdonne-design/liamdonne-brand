@@ -184,6 +184,11 @@ const rawProjects: Project[] = [
     cover: { type: "video", src: "/work/synapse-manifestation-event/cover.mp4", ratio: "16/9" },
     overviewMedia: [{ type: "image", src: "/work/synapse-manifestation-event/bento-board.jpg", ratio: "16/9" }],
     medium: "https://medium.com/@liamdonne_59272/medgpt-brand-campaign-97626dcf1372",
+    // key results, running at the foot of the case study
+    stats: [
+      { label: L("Tote bags handed out"), value: "5,000" },
+      { label: L("Team debrief score"), value: "4.76/5" },
+    ],
     story: libertyStory,
     gallery: [],
     ready: true,
@@ -216,6 +221,12 @@ const rawProjects: Project[] = [
     keepCoverRatio: true,
     hero: { type: "image", src: "/work/medgpt/page/00-hero.jpg", ratio: "16/9" },
     overviewMedia: [{ type: "image", src: "/work/medgpt/page/01-overview.jpg", ratio: "16/9" }],
+    // key results, running at the foot of the case study
+    stats: [
+      { label: L("Users in the first year"), value: "300,000+" },
+      { label: L("Questions asked in the first year"), value: "2M+" },
+      { label: L("European countries opened"), value: "10" },
+    ],
     story: medgptStory,
     medium: "https://medium.com/@liamdonne_59272/branding-medgpt-f7994e383a58",
     gallery: [],
@@ -355,6 +366,13 @@ const rawProjects: Project[] = [
         description: L("Seventy-two hours squeezed into a few minutes: the streamers’ reactions as the donations came in."),
       },
     ],
+    // key results, running at the foot of the case study
+    stats: [
+      { label: L("Streamers"), value: "10" },
+      { label: L("Raised in 72 hours"), value: "€2,030" },
+      { label: L("Total raised on Ulule"), value: "€6,340" },
+      { label: L("Contributions"), value: "186" },
+    ],
     story: heartsStory,
     gallery: [],
     ready: true,
@@ -384,6 +402,12 @@ const rawProjects: Project[] = [
     },
     cover: { type: "image", src: "/work/cuidam-corporate-branding/cover.jpg", ratio: "1400/720" },
     overviewMedia: [{ type: "image", src: "/work/cuidam-corporate-branding/posters.jpg", ratio: "3/2" }],
+    // key results, running at the foot of the case study
+    stats: [
+      { label: L("Students made aware"), value: "7,000+" },
+      { label: L("Mental-health professional partners"), value: "10+" },
+      { label: L("Awards"), value: "10+" },
+    ],
     story: cuidamStory,
     gallery: [],
     ready: true,

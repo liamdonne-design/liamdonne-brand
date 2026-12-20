@@ -297,3 +297,21 @@ export function StorySections({ sections }: { sections: ResolvedSection[] }) {
     </>
   );
 }
+
+/**
+ * The closing "Takeaways": title and text together in a light grey box, left
+ * aligned, right under the key results it goes with. Its "! " takeaway reads
+ * as plain text here, the box already sets it apart.
+ */
+export function TakeawaysBox({ section }: { section: ResolvedSection }) {
+  return (
+    <div className="ui-haze-box rounded-[16px] bg-[#f3f3f3] p-6 md:p-10">
+      <h3 className={HEADLINE}>{section.title}</h3>
+      <div className="mt-5 max-w-[720px] space-y-5 text-[17px] leading-[1.6] text-[#1f1f1f]">
+        {section.paras.map((para, i) => (
+          <Block key={i} text={para.startsWith("! ") ? para.slice(2) : para} />
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -51,9 +51,9 @@ export const cuidamStory: StorySection[] = [
     ],
   },
   {
-    title: p("Key results & takeaways"),
+    title: p("Takeaways"),
     body: [
-      p("- **7,000+ students** made aware of mental health\n- **10+ mental-health professionals** working alongside us\n- Present in France’s biggest student cities: Paris, Bordeaux, Lyon…\n- **10+ national and European awards**, among them BNP Paribas’ Act for Impact, French Tech Tremplin, the Trophée Gustave and the ECEC Award"),
+      p("Cuidam was present in France’s biggest student cities, Paris, Bordeaux, Lyon…, and won national and European awards, among them BNP Paribas’ Act for Impact, French Tech Tremplin, the Trophée Gustave and the ECEC Award."),
       p("! Building a start-up is extremely hard, and extremely formative. You have to be a Swiss army knife, and curious enough to catch every opportunity that comes. I handled design, product and marketing, but still had to understand finance, business and strategy. You learn fast and grow fast, and I was lucky to have committed, talented partners at my side."),
     ],
   },

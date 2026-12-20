@@ -99,10 +99,10 @@ export const libertyStory: StorySection[] = [
     ],
   },
   {
-    title: p("Key results & takeaways"),
+    title: p("Takeaways"),
     body: [
-      p("**5,000 tote bags** handed out in three days, a record for the stand. Then they travelled: people sent us photos of the MedGPT tote in cities all over France."),
-      p("In the team’s internal debrief (25 people), the edition scored **4.76/5**. Every respondent named the tote bags as the thing to keep, and everyone on the stand found the positioning clear and consistent."),
+      p("The tote bags were a record for the stand. Then they travelled: people sent us photos of the MedGPT tote in cities all over France."),
+      p("In the team’s internal debrief, every respondent named the tote bags as the thing to keep, and everyone on the stand found the positioning clear and consistent."),
       p("> “The MedGPT tote bags we saw all over the show really stuck in people’s minds.”"),
       p("What didn’t land: stickers and webcam covers were barely taken, and visitors asked for a MedGPT leaflet we didn’t have. Next time, fewer small goodies, more tote bags, and print that explains the product."),
       p("! A good idea is a starting point. Taking the protest underground is what gave the campaign its voice."),

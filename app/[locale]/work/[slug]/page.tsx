@@ -14,12 +14,12 @@ import {
   VISUAL_TO_COME,
 } from "@/content/projects";
 import { MediaBlock } from "@/components/Media";
-import { MediaGrid, Paragraphs, StorySections } from "@/components/Story";
-import Reveal from "@/components/Reveal";
+import { MediaGrid, Paragraphs, StorySections, TakeawaysBox } from "@/components/Story";
 import ProjectNavCard from "@/components/ProjectNavCard";
 import MediumButton from "@/components/MediumButton";
 import { mediumProfile } from "@/content/about";
 import PrevNextNav from "@/components/PrevNextNav";
+import StatTicker from "@/components/StatTicker";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -87,6 +87,8 @@ export default async function ProjectPage({
   const next = getAdjacentProject(slug);
   const previous = getPreviousProject(slug);
   const story = resolveStory(project, locale);
+  // the closing section, when it is the "Takeaways"
+  const takeaways = story.at(-1)?.title === "Takeaways" ? story.at(-1) : undefined;
   const lines = (xs: Localized[]) => xs.map((x) => t(x, locale));
   // years in the role at that company, e.g. "2024–Present", "2021–2024"
   const tenure = companies.find((c) => c.slugs.includes(slug))?.years.replace("now", "Present");
@@ -135,24 +137,28 @@ export default async function ProjectPage({
         <MediaGrid media={project.overviewMedia ?? [VISUAL_TO_COME]} />
       </div>
 
-      {/* ---------------- STATS ---------------- */}
-      {project.stats && (
-        <Reveal className="py-12 md:py-16">
-          <dl className="ui-haze-box grid grid-cols-2 gap-y-10 md:grid-cols-4">
-            {project.stats.map((s, i) => (
-              <div key={i}>
-                <dt className="text-[40px] font-medium leading-none tracking-[-0.04em] text-[#1f1f1f] md:text-[56px]">
-                  {s.value}
-                </dt>
-                <dd className="mt-3 text-[14px] text-[#999]">{t(s.label, locale)}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+      {/* ---------------- STORY ---------------- */}
+      {/* the key results run just above the closing "Takeaways" */}
+      {story.length > 0 && (
+        <StorySections sections={project.stats && takeaways ? story.slice(0, -1) : story} />
       )}
 
-      {/* ---------------- STORY ---------------- */}
-      {story.length > 0 && <StorySections sections={story} />}
+      {/* ---------------- KEY RESULTS & TAKEAWAYS ---------------- */}
+      {/* one section: the figures running past, centred (as "My 2026 at work"
+          on About), and right under them the takeaways in a grey box */}
+      {project.stats && (
+        <section className="py-16 md:py-24">
+          <StatTicker
+            title="Key results"
+            stats={project.stats.map((s) => ({ label: t(s.label, locale), value: s.value }))}
+          />
+          {takeaways && (
+            <div className="mt-10 md:mt-12">
+              <TakeawaysBox section={takeaways} />
+            </div>
+          )}
+        </section>
+      )}
 
       {/* ---------------- GALLERY ---------------- */}
       {project.gallery.length > 0 && (

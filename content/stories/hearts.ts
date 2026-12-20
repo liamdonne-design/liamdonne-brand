@@ -38,10 +38,10 @@ export const heartsStory: StorySection[] = [
     media: [v("stream-overlay"), v("donation-alert", "half"), v("donation-counter", "half")],
   },
   {
-    title: p("Key results & takeaways"),
+    title: p("Takeaways"),
     body: [
-      p("**10 streamers**, live on their own channels for **four days**, from 20 to 23 April."),
-      p("**€2,030 raised in 72 hours** during the live: a third of a Ulule campaign that closed at **€6,340, 105% of its €6,000 goal**, with **186 contributions**. The money went into building a proper Cuidam app."),
+      p("Four days live, from 20 to 23 April, each streamer on their own channel."),
+      p("The live alone brought in a third of a Ulule campaign that closed above its goal. The money went into building a proper Cuidam app."),
       p("During the campaign, Cuidam also won two contests: Ulule’s **Pitch Pitch** (+€250) and BNP Paribas’ **Act for Impact**."),
       p("! An event is always better built with others. Our intern at the time explained how Twitch works and saw what a charity live could do for us. I knew Z Event, which inspired us, but how it was organised was a mystery to me. Without that knowledge, no Cuidam Hearts."),
     ],

@@ -89,7 +89,7 @@ export default function HomeCards() {
   // hovering Work scatters project visuals around the screen
   const [work, setWork] = useState(false);
   return (
-    <nav aria-label="Main" className="flex items-center gap-[0.5em] text-[11.5px] sm:text-[17.5px]">
+    <nav aria-label="Main" className="flex items-center -space-x-[0.6em] text-[11.5px] sm:text-[17.5px]">
       <WorkPreview show={work} />
       <Card href="/work" label="Work" tilt={4.1} caption="Selected projects" onHover={setWork}>
         <Image src="/home/work.jpg" alt="" fill sizes="132px" className="scale-[1.06] object-cover object-top" priority />

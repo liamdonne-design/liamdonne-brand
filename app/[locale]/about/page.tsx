@@ -74,9 +74,9 @@ const EDUCATION = [
   },
 ];
 
-// My job as a designer, set as a quote (the AI paragraph left out, Liam's call)
+// My job as a designer, set as a quote (Liam's own words)
 const JOB_QUOTE =
-  "Now that anyone can make an image in seconds, the designer’s job is less about making and more about deciding: what’s worth saying, what fits the brand, what earns trust and what quietly breaks it. That judgment is the part of the work I protect.";
+  "Anyone can make an image in seconds now. The designer’s job is deciding what’s worth making, and building the tools that keep a whole team on brand.";
 
 // Off-screen gallery: surf, Truffe, a sketchbook painting, shaping a board.
 const OFF_SCREEN = [
@@ -244,7 +244,7 @@ export default async function AboutPage({
       {/* My job as a designer: one centred quote */}
       <section className="mt-32 flex w-[min(860px,calc(100vw-40px))] flex-col items-center text-center md:mt-44">
         <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
-          My job as a designer.
+          My job as a designer
         </h2>
         <blockquote className="mt-8">
           {/* the same effect as the intro: words fade in (here once on screen),
@@ -264,7 +264,12 @@ export default async function AboutPage({
         <h2 className="ui-haze w-fit font-mono text-[12px] uppercase leading-[1.3] tracking-[0.08em] text-[#999]">
           AI Tools
         </h2>
-        <div className="mt-8">
+        {/* Liam's own intro to the tools */}
+        <p className="ui-haze-box mt-6 max-w-[560px] text-[17px] leading-[1.5] text-[#1f1f1f]">
+          When a tool costs too much or doesn’t fit the way we work, I build our own. Here are some of them I made
+          for the Synapse team.
+        </p>
+        <div className="mt-10">
           <AiTools tools={AI_TOOLS} />
         </div>
       </section>
