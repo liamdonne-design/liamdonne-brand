@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/og";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -41,9 +42,9 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       url: "/",
-      images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: "Liam Donne — Brand & Visual Designer" }],
+      images: [DEFAULT_OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: ["/og/default.jpg"] },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

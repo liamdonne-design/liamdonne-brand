@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { setRequestLocale } from "next-intl/server";
 import { experience, logoWall } from "@/content/about";
 import { t } from "@/content/projects";
@@ -12,6 +13,7 @@ import AiTools, { type AiTool } from "@/components/AiTools";
 export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
+  ...pageOg("About", "/about"),
 };
 
 // Intro: all ink, letters fade to grey near the cursor (the Playground intro's

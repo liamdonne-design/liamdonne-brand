@@ -227,9 +227,12 @@ const rawProjects: Project[] = [
     overviewMedia: [{ type: "image", src: "/work/medgpt/page/01-overview.jpg", ratio: "16/9" }],
     // key results, running at the foot of the case study
     stats: [
-      { label: L("Users in the first year"), value: "300,000+" },
-      { label: L("Questions asked in the first year"), value: "2M+" },
-      { label: L("European countries opened"), value: "10" },
+      { label: L("Number of users"), value: "300,000+" },
+      // 60% of clinicians come back the following month
+      { label: L("User retention"), value: "60%" },
+      { label: L("Countries opened"), value: "10" },
+      // social media is MedGPT's #1 acquisition channel in 2026
+      { label: L("New users coming from social media"), value: "25%" },
     ],
     story: medgptStory,
     medium: "https://medium.com/@liamdonne_59272/branding-medgpt-f7994e383a58",

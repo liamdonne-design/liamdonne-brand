@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import {
@@ -11,6 +12,7 @@ import PlaygroundFeed from "@/components/PlaygroundFeed";
 export const metadata: Metadata = {
   title: "Playground",
   alternates: { canonical: "/playground" },
+  ...pageOg("Playground", "/playground"),
 };
 
 /** Playground: experiments and illustrations together, in one feed (after Figma Community). */

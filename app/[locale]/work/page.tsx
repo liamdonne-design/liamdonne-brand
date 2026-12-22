@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { setRequestLocale } from "next-intl/server";
 import { companies, getProject, t, type Project } from "@/content/projects";
 import type { Locale } from "@/i18n/routing";
@@ -7,7 +8,7 @@ import { MediaBlock } from "@/components/Media";
 import CursorTooltip from "@/components/CursorTooltip";
 import WorkScroll from "@/components/WorkScroll";
 
-export const metadata: Metadata = { title: "Work", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "Work", alternates: { canonical: "/work" }, ...pageOg("Work", "/work") };
 
 // Covers alternate tall (415×366) and short (415×279) so the two columns stagger.
 const TALL = "415/366";
