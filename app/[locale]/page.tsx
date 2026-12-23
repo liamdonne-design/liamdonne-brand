@@ -28,12 +28,12 @@ export default async function Home({
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-[33px] py-12">
-        <h1 className="ui-haze-box text-[var(--ui-fg)] text-center text-[17px] leading-[1.3] tracking-[-0.02em] sm:text-[22px]">
+        <h1 className="ui-haze-box text-[var(--ui-fg)] text-center text-[26px] leading-[1.2] tracking-[-0.03em] md:text-[30px] lg:text-[22px] lg:leading-[1.3] lg:tracking-[-0.02em]">
           <span className="font-semibold">Brand designer</span>
           <span className="font-medium text-[#999]">, surfer and sketchbook scribbler</span>
-          <br className="max-sm:hidden" />{" "}
+          <br className="max-lg:hidden" />{" "}
           <span className="font-medium text-[#999]">with a taste for building identity systems,</span>
-          <br className="max-sm:hidden" />{" "}
+          <br className="max-lg:hidden" />{" "}
           <span className="font-medium text-[#999]">motion and campaigns for tech products.</span>
           <br />
           <span className="font-medium text-[#999]">Currently at</span> <CompanyTag />
