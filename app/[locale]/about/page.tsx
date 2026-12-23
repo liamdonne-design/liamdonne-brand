@@ -10,6 +10,7 @@ import LiveStats from "@/components/LiveStats";
 import OffScreenScroller from "@/components/OffScreenScroller";
 import AiTools, { type AiTool } from "@/components/AiTools";
 import ScrollRevealText from "@/components/ScrollRevealText";
+import CursorTooltip from "@/components/CursorTooltip";
 import { BordeauxClock, BordeauxSky } from "@/components/LocalTime";
 
 export const metadata: Metadata = {
@@ -132,33 +133,36 @@ export default async function AboutPage({
       </div>
 
       {/* the intro inks in word by word as it scrolls up (Framer "Text Reveal on Scroll") */}
-      <ScrollRevealText
-        paragraphs={[
-          ...INTRO.map((p) => p.map((r) => r.text).join("")),
-          // where Liam is, with a live sun or moon and Bordeaux's time in a tag
-          [
-            "Currently based in ",
-            {
-              node: (
-                <BordeauxSky className="mr-[0.2em] size-[calc(0.8em+5px)] align-[-0.12em]" />
-              ),
-              text: "",
-              tint: true,
-            },
-            "Bordeaux, France ",
-            {
-              node: (
-                <BordeauxClock className="ml-[0.2em] text-[0.7em] align-[0.15em]" />
-              ),
-              text: "",
-            },
-          ],
-        ]}
-        muted="#cfcfcf"
-        ink="#1f1f1f"
-        className="ui-haze-box mt-8 text-center text-[26px] font-medium leading-[1.2] tracking-[-0.03em] md:text-[30px]"
-        paragraphClassName="[&+&]:mt-[1.3em]"
-      />
+      {/* the sky icon's tooltip trails the cursor, as "See project" on Work */}
+      <CursorTooltip>
+        <ScrollRevealText
+          paragraphs={[
+            ...INTRO.map((p) => p.map((r) => r.text).join("")),
+            // where Liam is, with a live sun or moon and Bordeaux's time in a tag
+            [
+              "Currently based in ",
+              {
+                node: (
+                  <BordeauxSky className="mr-[0.2em] size-[calc(0.8em+5px)] align-[-0.12em]" />
+                ),
+                text: "",
+                tint: true,
+              },
+              "Bordeaux, France ",
+              {
+                node: (
+                  <BordeauxClock className="ml-[0.2em] text-[0.7em] align-[0.15em]" />
+                ),
+                text: "",
+              },
+            ],
+          ]}
+          muted="#cfcfcf"
+          ink="#1f1f1f"
+          className="ui-haze-box mt-8 text-center text-[26px] font-medium leading-[1.2] tracking-[-0.03em] md:text-[30px]"
+          paragraphClassName="[&+&]:mt-[1.3em]"
+        />
+      </CursorTooltip>
 
       {/* live figures, ticking every second (after ramp.com's "Agents at work today") */}
       <div className="ui-haze-box mt-24 w-full">

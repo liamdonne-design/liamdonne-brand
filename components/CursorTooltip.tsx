@@ -75,7 +75,8 @@ export default function CursorTooltip({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1, transition: spring.fast }}
               exit={{ opacity: 0, scale: 0.96, transition: spring.fast.exit }}
             >
-              {label}
+              {/* a label written *like this* shows in italics, without the asterisks */}
+              {/^\*.+\*$/.test(label) ? <em>{label.slice(1, -1)}</em> : label}
             </motion.div>
           )}
         </AnimatePresence>
