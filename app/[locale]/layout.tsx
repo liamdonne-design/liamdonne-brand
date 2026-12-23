@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/og";
+import { mediumProfile, socials } from "@/content/about";
 import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -17,6 +18,24 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const SITE_URL = "https://www.liamdonne.com";
+
+// schema.org Person, the same facts as /ai-reference
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Liam Donne",
+  url: SITE_URL,
+  image: `${SITE_URL}/og/default.jpg`,
+  jobTitle: "Brand Designer",
+  description:
+    "Franco-British brand designer based in Bordeaux: identity and motion systems, and campaigns, for tech products.",
+  worksFor: { "@type": "Organization", name: "Synapse Medicine", url: "https://www.synapse-medicine.com" },
+  address: { "@type": "PostalAddress", addressLocality: "Bordeaux", addressCountry: "FR" },
+  nationality: ["French", "British"],
+  knowsLanguage: ["fr", "en"],
+  knowsAbout: ["Brand identity", "Visual identity", "Motion design", "Brand campaigns", "Illustration"],
+  sameAs: [...socials.map((s) => s.href), mediumProfile],
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -80,6 +99,8 @@ export default async function LocaleLayout({
           }}
         />
         <style>{`[data-site]{transition:opacity .5s ease}html.intro-on [data-site]{opacity:0;transition:none}`}</style>
+        {/* who Liam is, for search engines and AI assistants (schema.org Person) */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON) }} />
       </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>

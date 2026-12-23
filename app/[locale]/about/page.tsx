@@ -9,6 +9,8 @@ import LogoWall from "@/components/LogoWall";
 import LiveStats from "@/components/LiveStats";
 import OffScreenScroller from "@/components/OffScreenScroller";
 import AiTools, { type AiTool } from "@/components/AiTools";
+import ScrollRevealText from "@/components/ScrollRevealText";
+import { BordeauxClock, BordeauxSky } from "@/components/LocalTime";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,8 +18,7 @@ export const metadata: Metadata = {
   ...pageOg("About", "/about"),
 };
 
-// Intro: all ink, letters fade to grey near the cursor (the Playground intro's
-// light-up, inverted).
+// grey and ink for the LitText blocks (letters fade to grey near the cursor)
 const GREY: [number, number, number] = [153, 153, 153];
 const INK: [number, number, number] = [31, 31, 31];
 // one paragraph per sentence: the spacing between paragraphs separates them
@@ -32,7 +33,6 @@ const INTRO: LitRun[][] = [
       text: "My work blends strong conceptual thinking with hands-on execution, from defining brand systems to shipping campaigns, motion assets, and digital content at scale.",
     },
   ],
-  [{ text: "I’m currently based in Bordeaux, France." }],
 ];
 
 // the Education card, hidden for now (set to true to show it again)
@@ -61,9 +61,21 @@ const AI_TOOLS: AiTool[] = [
 
 // Education, as on the CV
 const EDUCATION = [
-  { degree: "Master’s degree (M2)", field: "Digital Communication & Strategy, UX Management", years: "2019—2020" },
-  { degree: "Master’s degree (M1)", field: "Visual Communication, Art Direction", years: "2018—2019" },
-  { degree: "BTS (Higher National Diploma)", field: "Graphic Design", years: "2015—2018" },
+  {
+    degree: "Master’s degree (M2)",
+    field: "Digital Communication & Strategy, UX Management",
+    years: "2019—2020",
+  },
+  {
+    degree: "Master’s degree (M1)",
+    field: "Visual Communication, Art Direction",
+    years: "2018—2019",
+  },
+  {
+    degree: "BTS (Higher National Diploma)",
+    field: "Graphic Design",
+    years: "2015—2018",
+  },
 ];
 
 // My job as a designer, set as a quote (Liam's own words)
@@ -119,11 +131,31 @@ export default async function AboutPage({
         />
       </div>
 
-      <LitText
-        paragraphs={INTRO}
-        base={INK}
-        lit={GREY}
-        appear
+      {/* the intro inks in word by word as it scrolls up (Framer "Text Reveal on Scroll") */}
+      <ScrollRevealText
+        paragraphs={[
+          ...INTRO.map((p) => p.map((r) => r.text).join("")),
+          // where Liam is, with a live sun or moon and Bordeaux's time in a tag
+          [
+            "Currently based in ",
+            {
+              node: (
+                <BordeauxSky className="mr-[0.2em] size-[calc(0.8em+5px)] align-[-0.12em]" />
+              ),
+              text: "",
+              tint: true,
+            },
+            "Bordeaux, France ",
+            {
+              node: (
+                <BordeauxClock className="ml-[0.2em] text-[0.7em] align-[0.15em]" />
+              ),
+              text: "",
+            },
+          ],
+        ]}
+        muted="#cfcfcf"
+        ink="#1f1f1f"
         className="ui-haze-box mt-8 text-center text-[26px] font-medium leading-[1.2] tracking-[-0.03em] md:text-[30px]"
         paragraphClassName="[&+&]:mt-[1.3em]"
       />
@@ -231,7 +263,11 @@ export default async function AboutPage({
               >
                 <span className="row-span-2 flex size-[44px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-[#EB662C] sm:row-span-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/clients/supdepub.png" alt="" className="size-full object-cover" />
+                  <img
+                    src="/clients/supdepub.png"
+                    alt=""
+                    className="size-full object-cover"
+                  />
                 </span>
                 <span className="self-end text-[16px] font-semibold leading-[1.25] tracking-[-0.02em] sm:self-auto">
                   {d.degree}
@@ -273,8 +309,8 @@ export default async function AboutPage({
         </h2>
         {/* Liam's own intro to the tools */}
         <p className="ui-haze-box mt-6 max-w-[560px] text-[17px] leading-[1.5] text-[#1f1f1f]">
-          When a tool costs too much or doesn’t fit the way we work, I build our own. Here are some of them I made
-          for the Synapse team.
+          When a tool costs too much or doesn’t fit the way we work, I build our
+          own. Here are some of them I made for the Synapse team.
         </p>
         <div className="mt-10">
           <AiTools tools={AI_TOOLS} />

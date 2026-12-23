@@ -3,6 +3,7 @@
 import { contactEmail, mediumProfile, socials } from "@/content/about";
 import HomeLinks from "./HomeLinks";
 import LDMonogram from "./LDMonogram";
+import { Link } from "@/i18n/navigation";
 
 const linkedin = socials.find((s) => s.label === "LinkedIn")?.href ?? "";
 const LINKS = [
@@ -36,7 +37,21 @@ export default function SiteFooter() {
           <LDMonogram className="w-[264px]" />
         </div>
       )}
-      <HomeLinks links={LINKS} after={pinned ? undefined : "©2026"} />
+      <HomeLinks links={LINKS} />
+      {/* a quiet link to the fact sheet written for AI assistants, then ©2026 */}
+      {!pinned && (
+        <div className="ui-haze -mt-5 flex items-center">
+          <Link
+            href="/ai-reference"
+            className="px-2 py-1 font-mono text-[10px] leading-[1.3] text-[#999] underline decoration-transparent underline-offset-[3px] transition-[text-decoration-color] duration-200 ease-out hover:decoration-current"
+          >
+            AI reference
+          </Link>
+          <span className="px-2 py-1 font-mono text-[10px] font-medium leading-[1.3] text-[#999]">
+            ©2026
+          </span>
+        </div>
+      )}
     </footer>
   );
 }

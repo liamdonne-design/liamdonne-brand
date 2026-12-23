@@ -4,7 +4,7 @@ const L = (en: string, fr?: string): Localized => ({ en, fr: fr ?? en });
 
 export const bio = {
   short: L(
-    "Brand & visual designer with 6+ years of experience living in Bordeaux. Surfboards and sketchbooks are my go-to side gigs. Currently working @Synapse Medicine.",
+    "Brand designer with 6+ years of experience living in Bordeaux. Surfboards and sketchbooks are my go-to side gigs. Currently working @Synapse Medicine.",
     "Designer de marque & visuel avec 6+ ans d'expérience, basé à Bordeaux. Les planches de surf et les carnets de croquis sont mes activités favorites. Actuellement @Synapse Medicine."
   ),
   long: [

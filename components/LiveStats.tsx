@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import StatTicker from "./StatTicker";
 
 /**
@@ -105,22 +105,124 @@ function workCount(
   return count.toLocaleString("en-US");
 }
 
+// the first year the bar counts; later years can be picked to compare
+const FIRST_YEAR = 2026;
+
+/** in development only, ?now=2027-01-15 previews the bar at another date */
+function previewNow() {
+  if (process.env.NODE_ENV === "production") return null;
+  const q = new URLSearchParams(window.location.search).get("now");
+  const t = q ? Date.parse(`${q}T12:00:00Z`) : NaN;
+  return Number.isNaN(t) ? null : t;
+}
+
 export default function LiveStats() {
   const [now, setNow] = useState<number | null>(null);
+  // the year being shown: null = the current one, live
+  const [picked, setPicked] = useState<number | null>(null);
   useEffect(() => {
-    const tick = () => setNow(parisNow());
+    const preview = previewNow();
+    const tick = () => setNow(preview ?? parisNow());
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
 
-  const year = now ? new Date(now).getUTCFullYear() : 2026;
+  // the title switches to the new year at midnight on 1 January, Bordeaux time
+  const current = now ? new Date(now).getUTCFullYear() : FIRST_YEAR;
+  const year = picked && picked < current ? picked : current;
+  // a past year shows its totals as they stood at the end of 31 December
+  const at = now === null ? null : year < current ? Date.UTC(year, 11, 31, 23, 59, 59) : now;
   const stats = [
-    { label: "Design tasks completed", value: now ? workCount(now, TICKETS.anchor, TICKETS.perDay, 0, { yearly: true }) : "--" },
-    { label: "Slack messages sent", value: now ? workCount(now, SLACK.anchor, SLACK.perDay, 1, { yearly: true }) : "--" },
-    { label: "Coffees drunk", value: now ? workCount(now, COFFEES.anchor, COFFEES.perDay, 2, { yearly: true, everyDay: true, from: 8 }) : "--" },
-    { label: "Minutes of music", value: now ? listenCount(now, MUSIC.anchor) : "--" },
+    { label: "Design tasks completed", value: at ? workCount(at, TICKETS.anchor, TICKETS.perDay, 0, { yearly: true }) : "--" },
+    { label: "Slack messages sent", value: at ? workCount(at, SLACK.anchor, SLACK.perDay, 1, { yearly: true }) : "--" },
+    { label: "Coffees drunk", value: at ? workCount(at, COFFEES.anchor, COFFEES.perDay, 2, { yearly: true, everyDay: true, from: 8 }) : "--" },
+    { label: "Minutes of music", value: at ? listenCount(at, MUSIC.anchor) : "--" },
   ];
+  const years = Array.from({ length: Math.max(1, current - FIRST_YEAR + 1) }, (_, i) => current - i);
 
-  return <StatTicker title={`My ${year} at work`} stats={stats} ready={!!now} />;
+  return (
+    <StatTicker
+      title={
+        <>
+          My{" "}
+          {years.length > 1 ? (
+            <YearPicker year={year} years={years} onPick={(y) => setPicked(y === current ? null : y)} />
+          ) : (
+            year
+          )}{" "}
+          at work
+        </>
+      }
+      stats={stats}
+      ready={!!now}
+    />
+  );
+}
+
+/** the year in the title, as a small dropdown to look back at a past year */
+function YearPicker({ year, years, onPick }: { year: number; years: number[]; onPick: (y: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+
+  return (
+    <span ref={box} className="relative inline-block align-middle">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Year: ${year}`}
+        onClick={() => setOpen((o) => !o)}
+        className={`inline-flex cursor-pointer items-center gap-1 rounded-[6px] px-[6px] py-[5px] uppercase transition-colors duration-300 hover:bg-[var(--ui-chip)] ${open ? "bg-[var(--ui-chip)]" : ""}`}
+      >
+        {year}
+        <svg
+          aria-hidden
+          viewBox="0 0 12 12"
+          className={`size-[10px] transition-transform duration-300 ease-out ${open ? "rotate-180" : ""}`}
+        >
+          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          aria-label="Year"
+          className="absolute left-0 top-[calc(100%+4px)] z-30 min-w-full rounded-[6px] border border-black/10! bg-[var(--ui-bg)] p-1"
+        >
+          {years
+            .filter((y) => y !== year)
+            .map((y) => (
+              <li key={y} role="option" aria-selected={false}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPick(y);
+                    setOpen(false);
+                  }}
+                  className="w-full cursor-pointer rounded-[4px] px-[6px] py-[5px] text-left transition-colors duration-300 hover:bg-[var(--ui-chip)]"
+                >
+                  {y}
+                </button>
+              </li>
+            ))}
+        </ul>
+      )}
+    </span>
+  );
 }
